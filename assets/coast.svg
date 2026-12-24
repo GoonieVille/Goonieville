@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -80 1280 560" width="1280" height="560">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5560"/><stop offset="1" stop-color="#f0b48c"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa5a5"/><stop offset="1" stop-color="#0a3c44"/></linearGradient></defs>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5560"/><stop offset="1" stop-color="#f0b48c"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa5a5"/><stop offset="1" stop-color="#0a3c44"/></linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(60 300) scale(820 235)"><stop offset="0" stop-color="#ffe08a"/><stop offset=".22" stop-color="#ffc062" stop-opacity=".95"/><stop offset=".5" stop-color="#f58a4b" stop-opacity=".62"/><stop offset=".78" stop-color="#d9603f" stop-opacity=".2"/><stop offset="1" stop-color="#d9603f" stop-opacity="0"/></radialGradient>
+<radialGradient id="shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(60 342) scale(508 99)"><stop offset="0" stop-color="#ffc878" stop-opacity=".75"/><stop offset="1" stop-color="#f58a4b" stop-opacity="0"/></radialGradient></defs>
 <rect x="0" y="-80" width="1280" height="424" fill="url(#sky)"/>
+<rect x="0" y="-80" width="1280" height="424" fill="url(#glow)"/>
 <g transform="translate(0 -38)"><path d="M0 330c120-60 210-30 330-62s230 24 350-6 220-40 330-6 180-10 270-24v170H0z" fill="#7fa3a0"/><path d="M0 362c160-40 300-10 460-30s300 20 460-4 240 2 360-16v90H0z" fill="#4d7f80"/></g>
 <rect x="0" y="342" width="1280" height="138" fill="url(#riv)"/>
+<rect x="0" y="342" width="1280" height="138" fill="url(#shine)"/>
 <g fill="none" stroke-linejoin="round"><path d="M738.8 320.9V363.9" stroke="#2b4247" stroke-width="7.8"/>
 <path d="M790.8 328.0V362.7" stroke="#2b4247" stroke-width="7.4"/>
 <path d="M837.5 333.8V361.7" stroke="#2b4247" stroke-width="7.0"/>
