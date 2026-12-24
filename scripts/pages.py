@@ -238,7 +238,7 @@ def suggest_page(site):
     types = "".join(f"<option>{t}</option>" for t in EVENT_TYPES)
     ready = not site["preview"]   # the service only answers goonieville.com
     check = f'<div class="cf-turnstile" data-sitekey="{esc(TURNSTILE_KEY)}"></div>' if ready else '<p class="tag">Preview: this form does not send anything yet.</p>'
-    needs = needs_scripts("This form needs JavaScript for its spam check. If your browser blocks scripts, please allow goonieville.com and challenges.cloudflare.com, then reload the page before you fill it in.") if ready else ""
+    needs = needs_scripts("This form needs JavaScript for its spam check. If your browser blocks scripts, please allow goonieville.com, challenges.cloudflare.com and goonievilleoregon.workers.dev (which receives the form), then reload the page before you fill it in.") if ready else ""
     body = f"""<section class="title red"><div class="wrap"><h1>Suggest an event</h1><p>Know about something happening in Astoria? Tell us, and we'll check it before it goes on the calendar.</p></div></section>
 <div class="wrap suggest">
 {needs}<form id="suggest" action="{esc(SUGGEST_URL if ready else "")}" method="post">
