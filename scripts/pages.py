@@ -20,7 +20,7 @@ EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "S
 
 # The service behind the "Suggest an event" form (see worker/README.md). Neither value is secret.
 # While either is empty, the live site has no form and no links to it.
-SUGGEST_URL = ""
+SUGGEST_URL = "https://goonieville-suggest.goonievilleoregon.workers.dev"
 TURNSTILE_KEY = "0x4AAAAAAHAJEXsBqttgrlYp"
 
 
@@ -196,11 +196,11 @@ def suggest_page(site):
     else:
         town = f'<input type="hidden" name="town" value="{esc(site["towns"][0])}">'
     types = "".join(f"<option>{t}</option>" for t in EVENT_TYPES)
-    ready = SUGGEST_URL and TURNSTILE_KEY
+    ready = not site["preview"]   # the service only answers goonieville.com
     check = f'<div class="cf-turnstile" data-sitekey="{esc(TURNSTILE_KEY)}"></div>' if ready else '<p class="tag">Preview: this form does not send anything yet.</p>'
     body = f"""<section class="title red"><div class="wrap"><h1>Suggest an event</h1><p>Know about something happening in Astoria? Tell us, and we'll check it before it goes on the calendar.</p></div></section>
 <div class="wrap suggest">
-<form id="suggest" action="{esc(SUGGEST_URL)}" method="post">
+<form id="suggest" action="{esc(SUGGEST_URL if ready else "")}" method="post">
 <label for="name">Name of the event</label><input id="name" name="name" required maxlength="120">
 <div class="pair"><div><label for="start">Date</label><input id="start" name="start" type="date" required></div>
 <div><label for="end">Last day <span>(if it runs longer than one day)</span></label><input id="end" name="end" type="date"></div></div>

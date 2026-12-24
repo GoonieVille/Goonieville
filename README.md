@@ -19,7 +19,7 @@ This repository is public, so Pending events and the "What to check" notes can b
 - `.pages.yml`: the forms in Pages CMS
 - `scripts/`: `build_site.py` gathers the content and `pages.py` holds the page layouts
 - `assets/`: styles, scripts, fonts and drawings
-- `worker/`: the service behind the "Suggest an event" form, not set up yet
+- `worker/`: the service behind the "Suggest an event" form
 - `*.html`, `sitemap.xml`, `robots.txt`, `images/web/`: built, so don't edit them
 
 ## Build it on your computer

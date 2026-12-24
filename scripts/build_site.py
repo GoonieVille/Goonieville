@@ -190,6 +190,7 @@ def build(out_root, preview):
         "sections": [s for s in sections if s.get("publish", True) is not False],
         "listings": load_listings(sections, out_root, live),
         "events": load_events(towns, live, preview),
+        "preview": preview,
         "suggest": preview or bool(pages.SUGGEST_URL and pages.TURNSTILE_KEY),
     }
     files = pages.render(site)
