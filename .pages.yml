@@ -1,0 +1,380 @@
+# Pages CMS configuration for goonieville.com.
+# Edits are saved to content/ (photos to images/places/); a GitHub Action then rebuilds the pages.
+
+media:
+  input: images/places
+  output: /images/places
+  categories:
+  - image
+  rename: safe
+  maxsize: 8MB
+content:
+- name: events
+  label: Events
+  type: collection
+  path: content/events
+  format: json
+  filename: '{fields.start}-{primary}.json'
+  icon: Calendar03
+  description: New events arrive as Pending. Open one, check it against its source, change the status to Approved or Rejected
+    and save. Only Approved events show on the site. Keep rejected ones, so they are not suggested again.
+  view:
+    fields:
+    - name
+    - status
+    - start
+    - town
+    - on_site
+    primary: name
+    sort:
+    - name
+    - status
+    - start
+    - town
+    - on_site
+    search:
+    - name
+    - status
+    - town
+    - type
+    default:
+      sort: start
+      order: asc
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: status
+    label: Status
+    type: select
+    description: Only Approved events show on the site.
+    required: true
+    default: Pending
+    options:
+      values:
+      - Pending
+      - Approved
+      - Rejected
+  - name: check
+    label: What to check
+    type: text
+    description: Notes on how sure the details are. Never shown on the site.
+  - name: source
+    label: Found at
+    type: string
+    description: Where the event was found. Used for the "Event details" link if the box for that is empty.
+  - name: start
+    label: Date
+    type: date
+    description: The first day, if it lasts more than one.
+    required: true
+    default: ''
+  - name: end
+    label: Last day
+    type: date
+    description: Only for events of more than one day.
+    default: ''
+  - name: time
+    label: Time
+    type: string
+    description: As it should read on the site, for example 5 to 7 pm.
+  - name: venue
+    label: Venue
+    type: string
+  - name: town
+    label: Town
+    type: select
+    description: To add a town, use "Areas and towns".
+    required: true
+    options:
+      values:
+      - Astoria
+      - Warrenton
+      - Hammond
+      - Knappa
+      - Gearhart
+      - Seaside
+      - Cannon Beach
+      - Arch Cape
+      - Manzanita
+      - Nehalem
+      - Wheeler
+      - Rockaway Beach
+      - Garibaldi
+      - Tillamook
+      - Chinook
+      - Ilwaco
+      - Seaview
+      - Long Beach
+      - Ocean Park
+      - Oysterville
+      - Naselle
+      - Bay Center
+      - South Bend
+      - Raymond
+  - name: type
+    label: Type
+    type: select
+    required: true
+    options:
+      values:
+      - Arts
+      - Family
+      - Festivals
+      - Markets
+      - Music
+      - Outdoors
+      - Sports
+      - Talks
+      - Theater
+  - name: description
+    label: Description
+    type: text
+    description: 'Optional. A sentence or two. Links: [link text](https://example.com). Italics: *word*. Leave a blank line
+      between paragraphs.'
+  - name: link
+    label: Link for "Event details"
+    type: string
+    description: The organizer's own page, if there is one.
+  - name: on_site
+    label: On the site
+    type: string
+    description: Filled in automatically a minute or two after you save. Says why if an approved event is not showing.
+    readonly: true
+- name: listings
+  label: Listings
+  type: collection
+  path: content/listings
+  format: json
+  filename: '{primary}.json'
+  icon: Store01
+  description: Every shop, hotel and thing to do. Pick the Sections each one shows in.
+  view:
+    fields:
+    - name
+    - section_list
+    - town
+    - last_updated
+    primary: name
+    sort:
+    - name
+    - section_list
+    - town
+    - last_updated
+    search:
+    - name
+    - kind
+    - section_list
+    - town
+    default:
+      sort: name
+      order: asc
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: sections
+    label: Sections
+    type: select
+    description: Where this listing shows on the site. Pick one or more. Rename or reorder sections on the "Sections on the
+      site" page.
+    required: true
+    options:
+      multiple: true
+      min: 1
+      values:
+      - label: Shopping
+        value: shopping
+      - label: Things to do
+        value: things-to-do
+      - label: Places to stay
+        value: places-to-stay
+  - name: section_list
+    label: Section(s)
+    type: string
+    description: Filled in automatically from Sections when you save (used for sorting the list).
+    readonly: true
+  - name: kind
+    label: Kind
+    type: string
+    description: Short label shown above the name, e.g. "Books" or "Historic hotel". Optional.
+  - name: website
+    label: Website
+    type: string
+  - name: address
+    label: Address
+    type: string
+    description: Street address only. The town is added after it.
+  - name: town
+    label: Town
+    type: select
+    description: To add a town, use "Areas and towns".
+    required: true
+    options:
+      values:
+      - Astoria
+      - Warrenton
+      - Hammond
+      - Knappa
+      - Gearhart
+      - Seaside
+      - Cannon Beach
+      - Arch Cape
+      - Manzanita
+      - Nehalem
+      - Wheeler
+      - Rockaway Beach
+      - Garibaldi
+      - Tillamook
+      - Chinook
+      - Ilwaco
+      - Seaview
+      - Long Beach
+      - Ocean Park
+      - Oysterville
+      - Naselle
+      - Bay Center
+      - South Bend
+      - Raymond
+  - name: photo
+    label: Photo of the place
+    type: image
+    description: One picture of the place itself. Landscape photos work best.
+  - name: photo_alt
+    label: Photo description
+    type: string
+    description: A few words describing the photo, for people using screen readers.
+  - name: summary
+    label: About the place (summary)
+    type: text
+    description: 'Links: [link text](https://example.com). Italics: *word*. Leave a blank line between paragraphs.'
+  - name: featured
+    label: Featured
+    type: boolean
+    description: Featured places sort to the top of their section.
+  - name: recommended
+    label: Recommended
+    type: boolean
+    description: Puts a gold "Recommended" tag on the card. It doesn't change the order.
+  - name: last_updated
+    label: Last updated
+    type: string
+    description: Filled in automatically when the listing is added. The site does not show it.
+    readonly: true
+- name: sections
+  label: Sections on the site
+  type: file
+  path: content/sections.json
+  format: json
+  icon: LayoutGrid
+  fields:
+  - name: sections
+    label: Sections
+    type: object
+    description: Each section is a page of listings. Drag to change the order in the menu. Renaming one updates the Sections
+      picker on every listing within a minute or two.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {name}'
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: id
+      label: ID
+      type: string
+      description: Set automatically. It is also the page's address, so it stays the same when you rename the section.
+      readonly: true
+    - name: publish
+      label: Publish on the site
+      type: boolean
+      description: Off = no page and not in the menu.
+      default: true
+    - name: intro
+      label: Intro text
+      type: text
+      description: 'Shown under the heading at the top of the page. Links: [link text](https://example.com). Italics: *word*.
+        Leave a blank line between paragraphs.'
+    - name: note
+      label: Note below the listings
+      type: text
+      description: 'Optional. Links: [link text](https://example.com). Italics: *word*. Leave a blank line between paragraphs.'
+    - name: teaser
+      label: Text on the home page
+      type: text
+    - name: link_text
+      label: Link on the home page
+      type: string
+      description: 'For example: See the shops'
+    - name: show_directions
+      label: Show Directions links
+      type: boolean
+      default: true
+- name: areas
+  label: Areas and towns
+  type: file
+  path: content/areas.json
+  format: json
+  icon: MapsLocation01
+  fields:
+  - name: areas
+    label: Areas
+    type: object
+    description: The stretches of coast on the home page and in the calendar's Area filter.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {name}'
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: id
+      label: ID
+      type: string
+      description: Set automatically.
+      readonly: true
+    - name: state
+      label: State
+      type: select
+      required: true
+      options:
+        values:
+        - OR
+        - WA
+    - name: towns
+      label: Towns
+      type: string
+      list: true
+    - name: occasional_towns
+      label: Occasional towns
+      type: string
+      description: You can pick these for an event or listing, but the home page does not name them.
+      list: true
+- name: home
+  label: Home page and footer
+  type: file
+  path: content/home.json
+  format: json
+  icon: Home01
+  fields:
+  - name: headline
+    label: Headline
+    type: string
+  - name: intro
+    label: Intro
+    type: text
+  - name: food_heading
+    label: Astoria.food heading
+    type: string
+  - name: food_text
+    label: Astoria.food text
+    type: text
+  - name: footer
+    label: Footer text
+    type: text

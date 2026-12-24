@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Built by scripts/build_site.py. Edit the content in Pages CMS, not this file. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar of events | Goonieville</title>
+<meta name="description" content="Events from Astoria south to Garibaldi, on the Long Beach Peninsula, and inland from Naselle to Raymond.">
+<link rel="canonical" href="https://goonieville.com/calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goonieville">
+<meta property="og:title" content="Calendar of events | Goonieville">
+<meta property="og:description" content="Events from Astoria south to Garibaldi, on the Long Beach Peninsula, and inland from Naselle to Raymond.">
+<meta property="og:url" content="https://goonieville.com/calendar.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Goonieville</a>
+<nav aria-label="Main">
+<a href="calendar.html" aria-current="page">Calendar</a>
+<a href="shopping.html">Shopping</a>
+<a href="things-to-do.html">Things to do</a>
+<a href="places-to-stay.html">Places to stay</a>
+<a class="food" href="https://astoria.food">Food and drink</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="title red"><div class="wrap"><h1>Calendar of events</h1></div></section>
+<div class="wrap cal">
+<aside id="tools" hidden>
+<div class="month"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="month" aria-live="polite"></h2><button type="button" id="next" aria-label="Next month">›</button></div>
+<div class="days" id="days"></div>
+<p class="small">Red days have events. Pick one to see just that day.</p>
+<label for="area">Area</label><select id="area"><option value="">Everywhere</option><option value="astoria-and-warrenton">Astoria and Warrenton</option><option value="seaside-and-cannon-beach">Seaside and Cannon Beach</option><option value="manzanita-to-garibaldi">Manzanita to Garibaldi</option><option value="long-beach-peninsula">Long Beach Peninsula</option><option value="naselle-to-raymond">Naselle to Raymond</option></select>
+<label for="type">Type</label><select id="type"><option value="">All types</option></select>
+</aside>
+<section>
+<div class="headrow"><h2 id="heading">Coming up</h2><button type="button" id="clear" hidden>Clear filters</button></div>
+<ul class="events" id="events"></ul>
+<p id="none">Nothing on the calendar just yet. Check back soon.</p>
+<button type="button" id="jump" hidden></button>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>A community guide to Astoria, the north Oregon coast and southwest Washington.</p>
+<div class="links"><a href="https://astoria.food">Eating out? See Astoria.food</a></div>
+</div></footer>
+<script src="assets/events.js"></script>
+</body>
+</html>

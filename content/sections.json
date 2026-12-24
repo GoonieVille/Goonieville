@@ -1,0 +1,34 @@
+{
+  "sections": [
+    {
+      "name": "Shopping",
+      "id": "shopping",
+      "publish": true,
+      "intro": "So many nifty options. Shop local, people!",
+      "teaser": "Books, vinyl, ceramics, shoes and a magic shop, all locally owned.",
+      "link_text": "See the shops",
+      "note": "Two more shops are on Astoria.food, because they feed you too: [Gaetano's Market & Deli](https://astoria.food/places/gaetanos-market-and-deli/) and [Gezellig Seafood and Euro-Asian Grocery](https://astoria.food/places/gezellig-seafood-and-euro-asian-grocery/).",
+      "show_directions": true
+    },
+    {
+      "name": "Things to do",
+      "id": "things-to-do",
+      "publish": true,
+      "intro": "There's always more to experience in and around Astoria.",
+      "teaser": "The Column, the Riverwalk, museums, forts, beaches and trails.",
+      "link_text": "Find something to do",
+      "note": "",
+      "show_directions": true
+    },
+    {
+      "name": "Places to stay",
+      "id": "places-to-stay",
+      "publish": true,
+      "intro": "There’s really no shortage of places to stay in town, so instead of making this a comprehensive list, I’ll just give you the places that are representative of the Astoria experience. You can find the Holiday Inn Express, Hampton Inn, or other big-name chain hotels via Google. The spots that follow are something different, each in its own way...",
+      "teaser": "Hotels with a story, from over the water to the heart of downtown.",
+      "link_text": "See the hotels",
+      "note": "",
+      "show_directions": true
+    }
+  ]
+}

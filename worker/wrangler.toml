@@ -1,0 +1,7 @@
+name = "goonieville-suggest"
+main = "suggest.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "GoonieVille/Goonieville"
+ORIGINS = "https://goonieville.com https://www.goonieville.com"

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goonieville.com/sitemap.xml

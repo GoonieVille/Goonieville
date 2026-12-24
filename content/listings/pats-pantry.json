@@ -1,0 +1,17 @@
+{
+  "name": "Pat's Pantry",
+  "sections": [
+    "shopping"
+  ],
+  "section_list": "Shopping",
+  "kind": "Spices · Tea",
+  "website": "https://patspantryastoria.com/",
+  "address": "1153 Commercial St",
+  "town": "Astoria",
+  "photo": "/images/places/pats-pantry.jpg",
+  "photo_alt": "Pat's Pantry",
+  "summary": "Spices galore, teas, mixers and more. The new owners are always adding to the portfolio, expanding what you'd think is possible in a spice shop.",
+  "featured": false,
+  "recommended": false,
+  "last_updated": "2026-12-21"
+}
