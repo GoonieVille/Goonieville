@@ -95,7 +95,7 @@ export default {
       const event = toEvent(data, today);
       if (event.error) return answer(400, event);
       if (!await passesSpamCheck(data['cf-turnstile-response'], request, env)) {
-        return answer(400, { error: 'The spam check did not finish. Please wait for it and send again. If your browser blocks scripts, allow goonieville.com and challenges.cloudflare.com first.' });
+        return answer(400, { error: 'The spam check did not finish. Please wait for it and send again. If your browser blocks scripts, allow goonieville.com, challenges.cloudflare.com and goonievilleoregon.workers.dev first.' });
       }
       await saveEvent(event, env);
       return answer(200, { ok: true });

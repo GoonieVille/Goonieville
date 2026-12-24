@@ -10,7 +10,7 @@
     addEventListener('load', () => { needs.hidden = Boolean(window.turnstile); });
   }
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  const sorry = "Sorry, that didn't go through. Your answers are still here, so please try again in a minute.";
+  const sorry = "Sorry, that didn't go through. Your answers are still here, so please try again in a minute. If your browser blocks scripts, allow goonievilleoregon.workers.dev first.";
   $('start').min = $('end').min = today;
   $('start').onchange = () => { $('end').min = $('start').value || today; };
 
