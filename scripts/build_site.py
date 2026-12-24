@@ -5,6 +5,7 @@ Inputs (all edited in Pages CMS)
 - content/towns.json     the towns the site covers (the Town picker's choices)
 - content/sections.json  the listing pages (Shopping, Things to do…), in menu order
 - content/listings/*.json  one file per shop, hotel or thing to do
+- content/more.json      the More page: an intro and its parts, each with text, bullets and sub-sections
 - content/annual.json    the yearly events listed below the calendar
 - content/events/*.json    one file per event, each Pending, Approved or Rejected
 
@@ -37,7 +38,7 @@ import pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
-RESERVED_IDS = {"index", "calendar", "suggest-an-event"}   # these pages already exist
+RESERVED_IDS = {"index", "calendar", "suggest-an-event", "more"}   # these pages already exist
 
 
 def p(*parts):
@@ -189,6 +190,7 @@ def build(out_root, preview):
         "home": load(p("content", "home.json")),
         "towns": towns,
         "annual": load(p("content", "annual.json")),
+        "more": load(p("content", "more.json")),
         "sections": [s for s in sections if s.get("publish", True) is not False],
         "listings": load_listings(sections, out_root, live),
         "events": load_events(towns, live, preview),

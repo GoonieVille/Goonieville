@@ -24,6 +24,7 @@
 <a href="shopping.html">Shopping</a>
 <a href="things-to-do.html">Things to do</a>
 <a href="places-to-stay.html">Places to stay</a>
+<a href="more.html">More</a>
 <a class="food" href="https://astoria.food">Food and drink</a>
 </nav>
 </div></header>
@@ -35,8 +36,8 @@
 <div class="pair"><div><label for="start">Date</label><input id="start" name="start" type="date" required></div>
 <div><label for="end">Last day <span>(if it runs longer than one day)</span></label><input id="end" name="end" type="date"></div></div>
 <label for="time">Time <span>(optional)</span></label><input id="time" name="time" maxlength="80" placeholder="5 to 7 pm">
-<div class="pair"><div><label for="town">Town</label><select id="town" name="town" required><option value="">Choose a town</option><option>Astoria</option><option>Warrenton</option></select></div>
-<div><label for="type">Type</label><select id="type" name="type" required><option value="">Choose a type</option><option>Arts</option><option>Family</option><option>Festivals</option><option>Markets</option><option>Music</option><option>Outdoors</option><option>Sports</option><option>Talks</option><option>Theater</option></select></div></div>
+<div class="pair"><fieldset><legend>Town</legend><div class="radios"><label><input type="radio" name="town" value="Astoria" checked> Astoria</label><label><input type="radio" name="town" value="Warrenton"> Warrenton</label></div></fieldset>
+<div><label for="type">Type</label><select id="type" name="type" required><option value="">Choose a type</option><option>Arts</option><option>Family</option><option>Festivals</option><option>Markets</option><option>Music</option><option>Outdoors</option><option>Sports</option><option>Talks</option><option>Theater</option><option>Other</option></select></div></div>
 <label for="venue">Venue or place</label><input id="venue" name="venue" required maxlength="120">
 <label for="description">What is it? <span>(optional)</span></label><textarea id="description" name="description" rows="4" maxlength="600"></textarea>
 <label for="link">Web page with the details <span>(optional, but it helps us check)</span></label><input id="link" name="link" type="url" maxlength="300" placeholder="https://">
