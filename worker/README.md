@@ -5,6 +5,9 @@ asks Cloudflare Turnstile whether the sender is a robot, and saves the event to 
 Pending. It runs as `goonieville-suggest` in David's Cloudflare account, which deploys this folder
 whenever main changes.
 
+The page's script (`assets/suggest.js`) sends the form as JSON. If that script doesn't run, the browser sends the
+form itself, and the Worker answers with a small page instead.
+
 It keeps no names, email addresses or phone numbers: the repository is public, so the form doesn't ask for them.
 
 ## Settings
