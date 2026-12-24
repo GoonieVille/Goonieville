@@ -11,7 +11,21 @@
   if (home) {
     const items = [...home.children].filter((li) => li.dataset.end >= today);
     [...home.children].forEach((li) => { li.hidden = true; });
-    items.slice(0, Number(home.dataset.show)).forEach((li) => { li.hidden = false; });
+    const step = Number(home.dataset.show);
+    let shown = 0;
+    const showMore = () => {
+      items.slice(shown, shown + step).forEach((li) => { li.hidden = false; });
+      shown += step;
+      $('more').hidden = shown >= items.length;
+    };
+    showMore();
+    $('more').onclick = () => {
+      const firstNew = items[shown];
+      showMore();
+      // Keep keyboard and screen reader users at the first event that was added.
+      firstNew.tabIndex = -1;
+      firstNew.focus({ preventScroll: true });
+    };
     $('none').hidden = items.length > 0;
   }
 

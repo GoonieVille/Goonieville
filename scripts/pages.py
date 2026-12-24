@@ -13,7 +13,8 @@ GENERATED = "<!-- Built by scripts/build_site.py. Edit the content in Pages CMS,
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-HOME_EVENTS = 6
+HOME_EVENTS = 6        # shown at first, and added by each "Show more events"
+HOME_EVENTS_MAX = 60   # after these, visitors go to the calendar
 EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "Sports", "Talks", "Theater"]
 
 # The service behind the "Suggest an event" form (see worker/README.md). Neither value is secret.
@@ -143,9 +144,9 @@ def event_data(events):
 
 def home_page(site):
     home, events = site["home"], site["events"]
-    # A few extra are included, hidden, so the script can fill the gaps as events finish.
-    items = "".join(event_item(e, i >= HOME_EVENTS) for i, e in enumerate(events[:HOME_EVENTS * 3]))
-    areas = "".join(f'<a href="calendar.html#{esc(a["id"])}"><b>{esc(a["name"])}</b> <span>{esc(and_list(a.get("towns") or []))}</span></a>'
+    # The later ones are hidden until someone asks for more (assets/events.js).
+    items = "".join(event_item(e, i >= HOME_EVENTS) for i, e in enumerate(events[:HOME_EVENTS_MAX]))
+    areas = "".join(f'<a href="calendar.html#{esc(a["id"])}"><b>{esc(a["name"])}</b> <span>{esc(and_list(a.get("towns") or []))}</span> <strong>See events</strong></a>'
                     for a in site["areas"])
     cats = "".join(f'<div><h3>{esc(s["name"])}</h3>{paras(s.get("teaser"))}<a class="more" href="{esc(s["id"])}.html">{esc(s.get("link_text") or "See them all")}</a></div>'
                    for s in site["sections"])
@@ -156,9 +157,10 @@ def home_page(site):
 <a class="button gold" href="calendar.html">Open the calendar</a></div>
 </section>
 <section class="band"><div class="wrap">
-<div class="headrow"><h2>Coming up</h2><a class="more" href="calendar.html">See all events</a></div>
+<h2>Coming up</h2>
 <ul class="events two" id="coming-up" data-show="{HOME_EVENTS}">{items}</ul>
 <p id="none"{" hidden" if events else ""}>Nothing on the calendar just yet. Check back soon.</p>
+<div class="actions"><button type="button" class="button dark" id="more" hidden>Show more events</button><a class="button outline" href="calendar.html">Open the full calendar</a></div>
 </div></section>
 <section class="band teal"><div class="wrap"><h2>Pick a stretch of coast</h2><div class="areas">{areas}</div></div></section>
 <section class="band"><div class="wrap cats">{cats}</div></section>
