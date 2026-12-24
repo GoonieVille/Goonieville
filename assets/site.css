@@ -43,8 +43,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 footer p{max-width:520px}
 footer a,footer a:hover{color:var(--yellow);font-weight:600}
 
-.hero{position:relative;min-height:clamp(560px,900px - 28vw,640px);background:var(--teal);color:#fff;padding:44px var(--side)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.hero{position:relative;min-height:max(560px,min(640px,900px - 28vw),275px + 22vw);background:var(--teal);color:#fff;padding:44px var(--side)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left bottom}
 .hero .wrap{position:relative}
 .hero h1{font-size:clamp(36px,5vw,56px);max-width:640px}
 .hero p{font-size:18px;max-width:500px;margin:12px 0 20px}
@@ -112,7 +112,7 @@ footer .links a{padding:0}
 .suggest form{max-width:680px}
 .suggest label{display:block;font-weight:600;margin-top:18px}
 .suggest label span{font-weight:400;color:var(--muted)}
-.suggest :is(input,select,textarea){width:100%;min-height:44px;padding:8px 10px;margin-top:4px;font:inherit;color:inherit;background:#fff;border:1px solid #7d9093;border-radius:4px}
+.suggest :is(input:not([type=radio]),select,textarea){width:100%;min-height:44px;padding:8px 10px;margin-top:4px;font:inherit;color:inherit;background:#fff;border:1px solid #7d9093;border-radius:4px}
 .suggest form .small,.suggest .button,.suggest form .tag,.cf-turnstile{margin-top:18px}
 .suggest .button{border:0;display:block}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:20px;align-items:end}
@@ -127,3 +127,15 @@ footer .links a{padding:0}
 .annual li{border-top:1px solid #ffffff40;padding:12px 0}
 .annual span{display:block;color:#d6e7e5;font-size:15px}
 .teal h2+p{max-width:760px;margin-top:8px}
+.suggest fieldset{border:0;margin:18px 0 0;padding:0;align-self:start}
+.suggest legend{padding:0;font-weight:600}
+.radios{display:flex;gap:8px 28px;flex-wrap:wrap;margin-top:4px}
+.suggest .radios label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:400;cursor:pointer}
+.radios input{width:20px;height:20px;margin:0;accent-color:var(--deep)}
+.morepage{padding:12px var(--side) 56px;max-width:calc(1180px + 2 * var(--side))}
+.morepage section{border-top:3px solid var(--teal);margin-top:36px;padding-top:14px}
+.morepage h2{font-size:30px}
+.morepage h3{font-size:22px;margin-top:22px}
+.morepage :is(p,ul){max-width:760px;margin:10px 0 0}
+.morepage ul{padding-left:20px}
+.morepage li{margin:8px 0}

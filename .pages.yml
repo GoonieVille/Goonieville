@@ -138,6 +138,7 @@ content:
       - Sports
       - Talks
       - Theater
+      - Other
   - name: description
     label: Description
     type: text
@@ -341,6 +342,77 @@ content:
       label: Show Directions links
       type: boolean
       default: true
+- name: more
+  label: More
+  type: file
+  path: content/more.json
+  format: json
+  icon: Compass
+  fields:
+  - name: heading
+    label: Section heading
+    type: string
+    description: The name of the page, on the site and in the menu.
+  - name: publish
+    label: Publish on the site
+    type: boolean
+  - name: intro
+    label: Intro text
+    type: text
+    list: true
+    description: 'Optional. One box per paragraph. Links: [link text](https://example.com). Italics: *word*.'
+  - name: teaser
+    label: Text on the home page
+    type: text
+  - name: link_text
+    label: Link on the home page
+    type: string
+  - name: pages
+    label: Pages
+    description: Drag to reorder; rename by editing a heading.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {heading}'
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: publish
+      label: Publish on the site
+      type: boolean
+    - name: paragraphs
+      label: Paragraphs
+      type: text
+      list: true
+      description: 'One box per paragraph. Links: [link text](https://example.com). Italics: *word*.'
+    - name: items
+      label: Bullet items
+      type: text
+      list: true
+      description: 'One box per paragraph. Links: [link text](https://example.com). Italics: *word*.'
+    - name: sub_sections
+      label: Sub-sections
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{heading}'
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+      - name: paragraphs
+        label: Paragraphs
+        type: text
+        list: true
+        description: 'One box per paragraph. Links: [link text](https://example.com). Italics: *word*.'
+      - name: items
+        label: Bullet items
+        type: text
+        list: true
+        description: 'One box per paragraph. Links: [link text](https://example.com). Italics: *word*.'
 - name: towns
   label: Towns
   type: file

@@ -1,6 +1,6 @@
 # Goonieville.com
 
-A community guide to events, shopping, things to do and places to stay in Astoria, Oregon.
+A community guide to events, shopping, things to do, places to stay and more in Astoria, Oregon.
 Food and drink live on [Astoria.food](https://astoria.food).
 
 It works the way Astoria.food does. Content is edited in [Pages CMS](https://app.pagescms.org), and

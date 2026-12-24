@@ -16,7 +16,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 HOME_EVENTS = 6        # shown at first, and added by each "Show more events"
 HOME_EVENTS_MAX = 60   # after these, visitors go to the calendar
-EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "Sports", "Talks", "Theater"]
+EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "Sports", "Talks", "Theater", "Other"]
 
 # The service behind the "Suggest an event" form (see worker/README.md). Neither value is secret.
 # While either is empty, the live site has no form and no links to it.
@@ -57,11 +57,19 @@ def note_html(s):
     return "".join(out)
 
 
+def categories(site):
+    """What the menu and the home page list: the sections of listings, then More."""
+    more = site["more"]
+    if more.get("publish", True) is False or not more_parts(more):
+        return site["sections"]
+    return site["sections"] + [{**more, "id": "more", "name": more.get("heading") or "More"}]
+
+
 def page(site, name, title, description, body, script=""):
     def link(href, label):
         current = ' aria-current="page"' if href == name else ""
         return f'<a href="{href}"{current}>{esc(label)}</a>'
-    nav = "\n".join([link("calendar.html", "Calendar")] + [link(s["id"] + ".html", s["name"]) for s in site["sections"]])
+    nav = "\n".join([link("calendar.html", "Calendar")] + [link(s["id"] + ".html", s["name"]) for s in categories(site)])
     suggest = '<a href="suggest-an-event.html">Suggest an event</a>\n' if site["suggest"] else ""
     canonical = SITE + "/" + ("" if name == "index.html" else name)
     return f"""<!DOCTYPE html>
@@ -151,9 +159,9 @@ def home_page(site):
     # The later ones are hidden until someone asks for more (assets/events.js).
     items = "".join(event_item(e, i >= HOME_EVENTS) for i, e in enumerate(events[:HOME_EVENTS_MAX]))
     cats = "".join(f'<div><h3>{esc(s["name"])}</h3>{paras(s.get("teaser"))}<a class="more" href="{esc(s["id"])}.html">{esc(s.get("link_text") or "See them all")}</a></div>'
-                   for s in site["sections"])
+                   for s in categories(site))
     body = f"""<section class="hero">
-<img src="assets/coast.svg" alt="A red cannery on pilings in the Columbia River, with the Astoria-Megler Bridge and Washington hills behind">
+<picture><source media="(max-width: 700px)" srcset="assets/coast-small.svg"><img src="assets/coast.svg" alt="The green Astoria-Megler Bridge crossing the Columbia River toward the Washington hills, with a red cannery on pilings in front"></picture>
 <div class="wrap"><h1>{esc(home.get("headline"))}</h1>
 <p>{md(home.get("intro"))}</p>
 <a class="button gold" href="calendar.html">Open the calendar</a></div>
@@ -192,7 +200,8 @@ def calendar_page(site):
     events = site["events"]
     suggest = ('<p class="ask"><b>Know about something we missed?</b> <a href="suggest-an-event.html">Suggest an event</a></p>\n'
                if site["suggest"] else "")
-    types = "".join(f"<option>{esc(t)}</option>" for t in sorted({e["type"] for e in events if e.get("type")}))
+    types = "".join(f"<option>{esc(t)}</option>" 
+                    for t in sorted({e["type"] for e in events if e.get("type")}, key=lambda t: (t == "Other", t)))
     body = f"""<section class="title red"><div class="wrap"><h1>Calendar of events</h1></div></section>
 <div class="wrap cal">
 <aside id="tools" hidden>
@@ -215,8 +224,10 @@ def calendar_page(site):
 
 def suggest_page(site):
     if len(site["towns"]) > 1:
-        options = "".join(f"<option>{esc(t)}</option>" for t in site["towns"])
-        town = f'<div><label for="town">Town</label><select id="town" name="town" required><option value="">Choose a town</option>{options}</select></div>'
+        # The first town in the list is picked to start with.
+        options = "".join(f'<label><input type="radio" name="town" value="{esc(t)}"{" checked" if i == 0 else ""}> {esc(t)}</label>'
+                          for i, t in enumerate(site["towns"]))
+        town = f'<fieldset><legend>Town</legend><div class="radios">{options}</div></fieldset>'
     else:
         town = f'<input type="hidden" name="town" value="{esc(site["towns"][0])}">'
     types = "".join(f"<option>{t}</option>" for t in EVENT_TYPES)
@@ -277,6 +288,31 @@ def section_page(site, s):
     return page(site, s["id"] + ".html", f'{s["name"]} | Goonieville', s.get("teaser") or s.get("intro"), body)
 
 
+# ---------- More ----------
+def more_parts(more):
+    return [x for x in more.get("pages") or [] if x.get("publish", True) is not False]
+
+
+def more_text(x):
+    """The paragraphs and bullets of one part of the More page."""
+    bullets = "".join(f"<li>{md(i)}</li>" for i in x.get("items") or [] if str(i or "").strip())
+    return "".join(paras(t) for t in x.get("paragraphs") or []) + (f"<ul>{bullets}</ul>" if bullets else "")
+
+
+def more_page(site):
+    more = site["more"]
+    name = more.get("heading") or "More"
+    intro = "".join(paras(t) for t in more.get("intro") or [])
+    parts = ""
+    for x in more_parts(more):
+        parts += f'<section><h2>{esc(x.get("heading"))}</h2>{more_text(x)}'
+        parts += "".join(f'<h3>{esc(y.get("heading"))}</h3>{more_text(y)}' for y in x.get("sub_sections") or [])
+        parts += "</section>"
+    body = f"""<section class="title"><div class="wrap"><h1>{esc(name)}</h1>{intro}</div></section>
+<div class="wrap morepage">{parts}</div>"""
+    return page(site, "more.html", f"{name} | Goonieville", more.get("teaser") or "More about Astoria, Oregon.", body)
+
+
 def render(site):
     """All the files that make up the site: name -> text."""
     files = {"index.html": home_page(site), "calendar.html": calendar_page(site)}
@@ -284,6 +320,8 @@ def render(site):
         files["suggest-an-event.html"] = suggest_page(site)
     for s in site["sections"]:
         files[s["id"] + ".html"] = section_page(site, s)
+    if len(categories(site)) > len(site["sections"]):
+        files["more.html"] = more_page(site)
     urls = "".join(f"<url><loc>{SITE}/{'' if n == 'index.html' else n}</loc></url>\n" for n in files)
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
