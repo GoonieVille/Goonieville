@@ -2,7 +2,7 @@
 
 Inputs (all edited in Pages CMS)
 - content/home.json      home page wording and the footer
-- content/areas.json     the stretches of coast and their towns (the Town picker's choices)
+- content/towns.json     the towns the site covers (the Town picker's choices)
 - content/sections.json  the listing pages (Shopping, Things to do…), in menu order
 - content/listings/*.json  one file per shop, hotel or thing to do
 - content/events/*.json    one file per event, each Pending, Approved or Rejected
@@ -14,13 +14,13 @@ Outputs (never edit these by hand)
 
 Housekeeping it does in content/ and .pages.yml:
 - fills the read-only columns: Section(s) and Last updated on listings, On the site on events
-- gives a new section or area an id
-- keeps the Sections and Town pickers in step with content/sections.json and content/areas.json,
+- gives a new section an id
+- keeps the Sections and Town pickers in step with content/sections.json and content/towns.json,
   and the event Type picker with EVENT_TYPES in pages.py
 
     python scripts/build_site.py                    build the site
     python scripts/build_site.py --preview FOLDER   build a copy in FOLDER that also shows Pending
-                                                    events, each tagged, and the "Suggest an
+                                                    events and the "Suggest an
                                                     event" form; changes nothing else
 """
 import argparse
@@ -79,24 +79,24 @@ def day(v):
         return None
 
 
-def load_with_ids(name, key, housekeeping):
-    """The list in content/<name>.json. New entries get an id, which then never changes."""
-    path = p("content", name + ".json")
+def load_sections(housekeeping):
+    """The sections, in menu order. A new one gets an id, which then never changes."""
+    path = p("content", "sections.json")
     cfg = load(path)
     used = set(RESERVED_IDS)
-    for item in cfg[key]:
-        if not text(item.get("id")) or item["id"] in used:
-            base = slugify(item.get("name")) or key
-            item["id"], n = base, 2
-            while item["id"] in used:
-                item["id"], n = f"{base}-{n}", n + 1
-        used.add(item["id"])
+    for sec in cfg["sections"]:
+        if not text(sec.get("id")) or sec["id"] in used:
+            base = slugify(sec.get("name")) or "section"
+            sec["id"], n = base, 2
+            while sec["id"] in used:
+                sec["id"], n = f"{base}-{n}", n + 1
+        used.add(sec["id"])
     if housekeeping:
         save(path, cfg)
-    return cfg[key]
+    return cfg["sections"]
 
 
-def sync_pickers(sections, areas):
+def sync_pickers(sections, towns):
     """Make the Sections and Town choices in .pages.yml match the content."""
     import yaml
     path = p(".pages.yml")
@@ -106,7 +106,7 @@ def sync_pickers(sections, areas):
     choices = {
         "type": pages.EVENT_TYPES,
         "sections": [{"label": s["name"], "value": s["id"]} for s in sections],
-        "town": [t for a in areas for t in (a.get("towns") or []) + (a.get("occasional_towns") or [])],
+        "town": towns,
     }
     for entry in cfg["content"]:
         if entry["type"] == "collection":
@@ -134,7 +134,7 @@ def web_photo(src, out_root):
     return out_rel
 
 
-def load_listings(sections, towns, out_root, housekeeping):
+def load_listings(sections, out_root, housekeeping):
     names = {s["id"]: s["name"] for s in sections}
     out = []
     for path in sorted(glob.glob(p("content", "listings", "*.json"))):
@@ -147,7 +147,7 @@ def load_listings(sections, towns, out_root, housekeeping):
         if housekeeping:
             save(path, l)
         photo = text(l.get("photo"))
-        out.append({**l, "sections": tags, "area": towns.get(l.get("town")),
+        out.append({**l, "sections": tags,
                     "photo": web_photo(photo, out_root) if photo else None})
     # Featured places first, then by name.
     return sorted(out, key=lambda l: (not l.get("featured"), re.sub(r"^the ", "", l["name"].lower())))
@@ -160,12 +160,11 @@ def load_events(towns, housekeeping, with_pending):
         e = load(path)
         status, start = e.get("status"), day(e.get("start"))
         end = day(e.get("end")) or start
-        area = towns.get(e.get("town"))
         if not start:
             problem = "No, it needs a start date"
         elif end < start:
             problem = "No, it ends before it starts"
-        elif not area:
+        elif e.get("town") not in towns:
             problem = "No, it needs a town"
         else:
             problem = ""
@@ -175,23 +174,23 @@ def load_events(towns, housekeeping, with_pending):
             save(path, e)
         if problem or finished or not (status == "Approved" or with_pending and status == "Pending"):
             continue
-        out.append({**e, "start": start, "end": end, "area": area})
+        out.append({**e, "start": start, "end": end})
     return sorted(out, key=lambda e: (e["start"], e["end"], e["name"]))
 
 
 def build(out_root, preview):
     live = not preview
-    sections = load_with_ids("sections", "sections", live)
-    areas = load_with_ids("areas", "areas", live)
+    sections = load_sections(live)
+    towns = [text(t) for t in load(p("content", "towns.json"))["towns"] if text(t)]
     if live:
-        sync_pickers(sections, areas)
-    towns = {t: a for a in areas for t in (a.get("towns") or []) + (a.get("occasional_towns") or [])}
+        sync_pickers(sections, towns)
     site = {
         "home": load(p("content", "home.json")),
-        "areas": areas,
+        "towns": towns,
         "sections": [s for s in sections if s.get("publish", True) is not False],
-        "listings": load_listings(sections, towns, out_root, live),
+        "listings": load_listings(sections, out_root, live),
         "events": load_events(towns, live, preview),
+        "preview": preview,
         "suggest": preview or bool(pages.SUGGEST_URL and pages.TURNSTILE_KEY),
     }
     files = pages.render(site)

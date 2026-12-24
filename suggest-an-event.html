@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Built by scripts/build_site.py. Edit the content in Pages CMS, not this file. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest an event | Goonieville</title>
+<meta name="description" content="Tell us about an event in Astoria, Oregon.">
+<link rel="canonical" href="https://goonieville.com/suggest-an-event.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goonieville">
+<meta property="og:title" content="Suggest an event | Goonieville">
+<meta property="og:description" content="Tell us about an event in Astoria, Oregon.">
+<meta property="og:url" content="https://goonieville.com/suggest-an-event.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Goonieville</a>
+<nav aria-label="Main">
+<a href="calendar.html">Calendar</a>
+<a href="shopping.html">Shopping</a>
+<a href="things-to-do.html">Things to do</a>
+<a href="places-to-stay.html">Places to stay</a>
+<a class="food" href="https://astoria.food">Food and drink</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="title red"><div class="wrap"><h1>Suggest an event</h1><p>Know about something happening in Astoria? Tell us, and we'll check it before it goes on the calendar.</p></div></section>
+<div class="wrap suggest">
+<form id="suggest" action="https://goonieville-suggest.goonievilleoregon.workers.dev" method="post">
+<label for="name">Name of the event</label><input id="name" name="name" required maxlength="120">
+<div class="pair"><div><label for="start">Date</label><input id="start" name="start" type="date" required></div>
+<div><label for="end">Last day <span>(if it runs longer than one day)</span></label><input id="end" name="end" type="date"></div></div>
+<label for="time">Time <span>(optional)</span></label><input id="time" name="time" maxlength="80" placeholder="5 to 7 pm">
+<div class="pair"><div><label for="town">Town</label><select id="town" name="town" required><option value="">Choose a town</option><option>Astoria</option><option>Warrenton</option></select></div>
+<div><label for="type">Type</label><select id="type" name="type" required><option value="">Choose a type</option><option>Arts</option><option>Family</option><option>Festivals</option><option>Markets</option><option>Music</option><option>Outdoors</option><option>Sports</option><option>Talks</option><option>Theater</option></select></div></div>
+<label for="venue">Venue or place</label><input id="venue" name="venue" required maxlength="120">
+<label for="description">What is it? <span>(optional)</span></label><textarea id="description" name="description" rows="4" maxlength="600"></textarea>
+<label for="link">Web page with the details <span>(optional, but it helps us check)</span></label><input id="link" name="link" type="url" maxlength="300" placeholder="https://">
+<div class="sr" aria-hidden="true"><label for="fax">Leave this empty</label><input id="fax" name="fax" tabindex="-1" autocomplete="off"></div>
+<p class="small">What you send can be seen by the public, even before it is approved, so please leave out private details such as your own phone number or email address.</p>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHAJEXsBqttgrlYp"></div>
+<button type="submit" class="button dark">Send suggestion</button>
+<p id="problem" role="alert"></p>
+</form>
+<div id="thanks" tabindex="-1" hidden><h2>Thank you!</h2><p>We'll check the details. If it's a fit, it will show up on the calendar.</p><button type="button" id="another">Suggest another</button></div>
+</div>
+</main>
+<footer><div class="wrap">
+<p>A community guide to Astoria, Oregon.</p>
+<div class="links"><a href="suggest-an-event.html">Suggest an event</a>
+<a href="https://astoria.food">Eating out? See Astoria.food</a></div>
+</div></footer>
+<script src="assets/suggest.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>

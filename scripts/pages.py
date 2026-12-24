@@ -10,16 +10,18 @@ from urllib.parse import quote
 SITE = "https://goonieville.com"
 FOOD = "https://astoria.food"
 GENERATED = "<!-- Built by scripts/build_site.py. Edit the content in Pages CMS, not this file. -->"
+STATE = "OR"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-HOME_EVENTS = 6
+HOME_EVENTS = 6        # shown at first, and added by each "Show more events"
+HOME_EVENTS_MAX = 60   # after these, visitors go to the calendar
 EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "Sports", "Talks", "Theater"]
 
 # The service behind the "Suggest an event" form (see worker/README.md). Neither value is secret.
-# While they are empty, the live site has no form and no links to it.
-SUGGEST_URL = ""
-TURNSTILE_KEY = ""
+# While either is empty, the live site has no form and no links to it.
+SUGGEST_URL = "https://goonieville-suggest.goonievilleoregon.workers.dev"
+TURNSTILE_KEY = "0x4AAAAAAHAJEXsBqttgrlYp"
 
 
 def esc(s):
@@ -44,10 +46,6 @@ def md(s):
 
 def paras(s):
     return "".join(f"<p>{md(x)}</p>" for x in re.split(r"\n\s*\n", str(s or "")) if x.strip())
-
-
-def and_list(xs):
-    return " and ".join(x for x in [", ".join(xs[:-1]), xs[-1] if xs else ""] if x)
 
 
 def page(site, name, title, description, body, script=""):
@@ -112,12 +110,10 @@ def event_item(e, hidden=False):
     place = ", ".join(x for x in [esc(e.get("venue")), esc(e["town"])] if x)
     link = web_url(e.get("link")) or web_url(e.get("source"))
     small = [esc(e.get("type"))] + ([f'<a href="{esc(link)}">Event details<span class="sr"> for {esc(e["name"])}</span></a>'] if link else [])
-    tag = ' <span class="tag">Pending</span>' if e.get("status") == "Pending" else ""
     about = f'<div class="about">{paras(e.get("description"))}</div>' if e.get("description") else ""
-    return (f'<li class="event" data-start="{e["start"]}" data-end="{e["end"]}" data-area="{esc(e["area"]["id"])}" '
-            f'data-type="{esc(e.get("type"))}"{" hidden" if hidden else ""}>'
+    return (f'<li class="event" data-start="{e["start"]}" data-end="{e["end"]}" data-type="{esc(e.get("type"))}"{" hidden" if hidden else ""}>'
             f'<div class="date"><span>{mon}</span> <b>{num}</b> <small>{dow}</small></div>'
-            f'<div><h3>{esc(e["name"])}{tag}</h3>'
+            f'<div><h3>{esc(e["name"])}</h3>'
             f'<p>{" · ".join(x for x in [esc(e.get("time")), place] if x)}</p>{about}'
             f'<p class="small">{" · ".join(x for x in small if x)}</p></div></li>')
 
@@ -132,7 +128,7 @@ def event_data(events):
              "startDate": e["start"].isoformat(), "endDate": e["end"].isoformat(),
              "location": {"@type": "Place", "name": (e.get("venue") or e["town"]).strip(),
                           "address": {"@type": "PostalAddress", "addressLocality": e["town"],
-                                      "addressRegion": e["area"].get("state"), "addressCountry": "US"}}}
+                                      "addressRegion": STATE, "addressCountry": "US"}}}
         if web_url(e.get("link")):
             x["url"] = web_url(e["link"])
         out.append(x)
@@ -143,10 +139,8 @@ def event_data(events):
 
 def home_page(site):
     home, events = site["home"], site["events"]
-    # A few extra are included, hidden, so the script can fill the gaps as events finish.
-    items = "".join(event_item(e, i >= HOME_EVENTS) for i, e in enumerate(events[:HOME_EVENTS * 3]))
-    areas = "".join(f'<a href="calendar.html#{esc(a["id"])}"><b>{esc(a["name"])}</b> <span>{esc(and_list(a.get("towns") or []))}</span></a>'
-                    for a in site["areas"])
+    # The later ones are hidden until someone asks for more (assets/events.js).
+    items = "".join(event_item(e, i >= HOME_EVENTS) for i, e in enumerate(events[:HOME_EVENTS_MAX]))
     cats = "".join(f'<div><h3>{esc(s["name"])}</h3>{paras(s.get("teaser"))}<a class="more" href="{esc(s["id"])}.html">{esc(s.get("link_text") or "See them all")}</a></div>'
                    for s in site["sections"])
     body = f"""<section class="hero">
@@ -156,22 +150,21 @@ def home_page(site):
 <a class="button gold" href="calendar.html">Open the calendar</a></div>
 </section>
 <section class="band"><div class="wrap">
-<div class="headrow"><h2>Coming up</h2><a class="more" href="calendar.html">See all events</a></div>
+<h2>Coming up</h2>
 <ul class="events two" id="coming-up" data-show="{HOME_EVENTS}">{items}</ul>
 <p id="none"{" hidden" if events else ""}>Nothing on the calendar just yet. Check back soon.</p>
+<div class="actions"><button type="button" class="button dark" id="more" hidden>Show more events</button><a class="button outline" href="calendar.html">Open the full calendar</a></div>
 </div></section>
-<section class="band teal"><div class="wrap"><h2>Pick a stretch of coast</h2><div class="areas">{areas}</div></div></section>
-<section class="band"><div class="wrap cats">{cats}</div></section>
+<section class="band teal"><div class="wrap cats">{cats}</div></section>
 <section class="band yellow"><div class="wrap headrow">
 <div><h2>{esc(home.get("food_heading"))}</h2>{paras(home.get("food_text"))}</div>
 <a class="button dark" href="{FOOD}">Go to Astoria.food</a></div></section>"""
-    return page(site, "index.html", "Goonieville: events and things to do on the north coast", home.get("intro"),
+    return page(site, "index.html", "Goonieville: events and things to do in Astoria, Oregon", home.get("intro"),
                 body, '<script src="assets/events.js"></script>\n')
 
 
 def calendar_page(site):
     events = site["events"]
-    areas = "".join(f'<option value="{esc(a["id"])}">{esc(a["name"])}</option>' for a in site["areas"])
     suggest = ('<p class="ask"><b>Know about something we missed?</b> <a href="suggest-an-event.html">Suggest an event</a></p>\n'
                if site["suggest"] else "")
     types = "".join(f"<option>{esc(t)}</option>" for t in sorted({e["type"] for e in events if e.get("type")}))
@@ -181,7 +174,6 @@ def calendar_page(site):
 <div class="month"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="month" aria-live="polite"></h2><button type="button" id="next" aria-label="Next month">›</button></div>
 <div class="days" id="days"></div>
 <p class="small">Red days have events. Pick one to see just that day.</p>
-<label for="area">Area</label><select id="area"><option value="">Everywhere</option>{areas}</select>
 <label for="type">Type</label><select id="type"><option value="">All types</option>{types}</select>
 </aside>
 <section>
@@ -192,24 +184,27 @@ def calendar_page(site):
 {suggest}</section>
 </div>"""
     return page(site, "calendar.html", "Calendar of events | Goonieville",
-                "Events from Astoria south to Garibaldi, on the Long Beach Peninsula, and inland from Naselle to Raymond.",
+                "Festivals, art walks, talks and other events in Astoria, Oregon.",
                 body, event_data(events) + '<script src="assets/events.js"></script>\n')
 
 
 def suggest_page(site):
-    towns = "".join(f'<optgroup label="{esc(a["name"])}">' + "".join(f"<option>{esc(t)}</option>" for t in a.get("towns") or []) + "</optgroup>"
-                    for a in site["areas"])
+    if len(site["towns"]) > 1:
+        options = "".join(f"<option>{esc(t)}</option>" for t in site["towns"])
+        town = f'<div><label for="town">Town</label><select id="town" name="town" required><option value="">Choose a town</option>{options}</select></div>'
+    else:
+        town = f'<input type="hidden" name="town" value="{esc(site["towns"][0])}">'
     types = "".join(f"<option>{t}</option>" for t in EVENT_TYPES)
-    ready = SUGGEST_URL and TURNSTILE_KEY
+    ready = not site["preview"]   # the service only answers goonieville.com
     check = f'<div class="cf-turnstile" data-sitekey="{esc(TURNSTILE_KEY)}"></div>' if ready else '<p class="tag">Preview: this form does not send anything yet.</p>'
-    body = f"""<section class="title red"><div class="wrap"><h1>Suggest an event</h1><p>Know about something happening between Garibaldi and Raymond? Tell us, and we'll check it before it goes on the calendar.</p></div></section>
+    body = f"""<section class="title red"><div class="wrap"><h1>Suggest an event</h1><p>Know about something happening in Astoria? Tell us, and we'll check it before it goes on the calendar.</p></div></section>
 <div class="wrap suggest">
-<form id="suggest" action="{esc(SUGGEST_URL)}" method="post">
+<form id="suggest" action="{esc(SUGGEST_URL if ready else "")}" method="post">
 <label for="name">Name of the event</label><input id="name" name="name" required maxlength="120">
 <div class="pair"><div><label for="start">Date</label><input id="start" name="start" type="date" required></div>
 <div><label for="end">Last day <span>(if it runs longer than one day)</span></label><input id="end" name="end" type="date"></div></div>
 <label for="time">Time <span>(optional)</span></label><input id="time" name="time" maxlength="80" placeholder="5 to 7 pm">
-<div class="pair"><div><label for="town">Town</label><select id="town" name="town" required><option value="">Choose a town</option>{towns}</select></div>
+<div class="pair">{town}
 <div><label for="type">Type</label><select id="type" name="type" required><option value="">Choose a type</option>{types}</select></div></div>
 <label for="venue">Venue or place</label><input id="venue" name="venue" required maxlength="120">
 <label for="description">What is it? <span>(optional)</span></label><textarea id="description" name="description" rows="4" maxlength="600"></textarea>
@@ -224,13 +219,13 @@ def suggest_page(site):
 </div>"""
     turnstile = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' if ready else ""
     return page(site, "suggest-an-event.html", "Suggest an event | Goonieville",
-                "Tell us about an event on the north Oregon coast or in southwest Washington.", body,
+                "Tell us about an event in Astoria, Oregon.", body,
                 '<script src="assets/suggest.js"></script>\n' + turnstile)
 
 
 # ---------- listings ----------
 def directions(l):
-    where = [l["name"], l.get("address"), l.get("town"), (l.get("area") or {}).get("state")]
+    where = [l["name"], l.get("address"), l.get("town"), STATE]
     return "https://www.google.com/maps/dir/?api=1&destination=" + quote(", ".join(str(x).strip() for x in where if x))
 
 
