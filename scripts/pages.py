@@ -19,9 +19,9 @@ HOME_EVENTS_MAX = 60   # after these, visitors go to the calendar
 EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "Sports", "Talks", "Theater"]
 
 # The service behind the "Suggest an event" form (see worker/README.md). Neither value is secret.
-# While they are empty, the live site has no form and no links to it.
+# While either is empty, the live site has no form and no links to it.
 SUGGEST_URL = ""
-TURNSTILE_KEY = ""
+TURNSTILE_KEY = "0x4AAAAAAHAJEXsBqttgrlYp"
 
 
 def esc(s):
