@@ -223,8 +223,8 @@ def calendar_page(site):
 
 
 def needs_scripts(text):
-    # In the page from the start, so it shows however scripts are blocked. The page's own script removes it.
-    return f'<p class="needs">{text}</p>\n'
+    # Browsers show this only when scripts are off. NoScript shows it too when it blocks the site.
+    return f'<noscript><p class="needs">{text}</p></noscript>\n'
 
 
 def suggest_page(site):
