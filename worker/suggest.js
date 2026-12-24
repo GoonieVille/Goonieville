@@ -5,7 +5,7 @@
 const LIMITS = { name: 120, start: 10, end: 10, time: 80, venue: 120, town: 60, type: 40, description: 600, link: 300 };
 
 // One line of plain text; the description keeps its line breaks.
-const tidy = (value, key) => String(value ?? '')
+const tidy = (value, key) => String(value ?? '').replace(/\r\n/g, '\n')
   .replace(key === 'description' ? /[^\P{C}\n]/gu : /\p{C}/gu, ' ').trim();
 const slugify = (s) => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const isDate = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
@@ -57,21 +57,37 @@ async function saveEvent(event, env) {
   if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
 }
 
+// What a visitor sees when their browser sends the form itself, because the page's own script didn't run.
+function resultPage(status, message, origin) {
+  const ok = status === 200;
+  const [title, text, back] = ok
+    ? ['Thank you!', "We'll check the details. If it's a fit, it will show up on the calendar.", `<a href="${origin}/calendar.html">Back to the calendar</a>`]
+    : ['That did not go through', message, "Use your browser's Back button to return to the form."];
+  return new Response(`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Goonieville</title>
+<style>body{font:18px/1.5 sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.25rem;color:#12262b}a{color:#0b5560}</style></head>
+<body><h1>${title}</h1><p>${text}</p><p>${back}</p></body></html>
+`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin');
     const allowed = env.ORIGINS.split(' ').includes(origin);
     const headers = allowed ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' } : {};
-    const answer = (status, body) => Response.json(body, { status, headers });
+    const plainForm = (request.headers.get('Content-Type') || '').startsWith('application/x-www-form-urlencoded');
+    const answer = (status, body) => (plainForm && allowed
+      ? resultPage(status, body.error, origin)
+      : Response.json(body, { status, headers }));
 
     if (!allowed) return answer(403, { error: 'Not allowed.' });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return answer(405, { error: 'Not allowed.' });
     try {
       const body = await request.text();
-      if (body.length > 10000) return answer(413, { error: 'That is too long.' });
+      if (body.length > 20000) return answer(413, { error: 'That is too long.' });
       let data;
-      try { data = JSON.parse(body); } catch { data = null; }
+      try { data = plainForm ? Object.fromEntries(new URLSearchParams(body)) : JSON.parse(body); } catch { data = null; }
       if (!data || typeof data !== 'object') return answer(400, { error: 'Please try again.' });
       // Only a robot fills in the hidden box. Say thanks and drop it.
       if (data.fax) return answer(200, { ok: true });
