@@ -48,6 +48,15 @@ def paras(s):
     return "".join(f"<p>{md(x)}</p>" for x in re.split(r"\n\s*\n", str(s or "")) if x.strip())
 
 
+def note_html(s):
+    """The text below a section's listings. A paragraph that starts with ## is a heading."""
+    out = []
+    for x in re.split(r"\n\s*\n", str(s or "")):
+        head = re.match(r"\s*##\s+(.+)", x)
+        out.append(f"<h2>{esc(head[1])}</h2>" if head else paras(x))
+    return "".join(out)
+
+
 def page(site, name, title, description, body, script=""):
     def link(href, label):
         current = ' aria-current="page"' if href == name else ""
@@ -163,6 +172,22 @@ def home_page(site):
                 body, '<script src="assets/events.js"></script>\n')
 
 
+def annual_band(annual):
+    """The list of events that come back every year, below the calendar."""
+    if annual.get("publish", True) is False:
+        return ""
+    items = ""
+    for e in annual.get("events") or []:
+        name, link = esc(e.get("name")), web_url(e.get("link"))
+        if name:
+            label = f'<a href="{esc(link)}">{name}</a>' if link else name
+            items += f'<li>{label}<span>{esc(e.get("when"))}</span></li>'
+    if not items:
+        return ""
+    return (f'\n<section class="band teal"><div class="wrap"><h2>{esc(annual.get("heading"))}</h2>'
+            f'{paras(annual.get("intro"))}<ul class="annual">{items}</ul></div></section>')
+
+
 def calendar_page(site):
     events = site["events"]
     suggest = ('<p class="ask"><b>Know about something we missed?</b> <a href="suggest-an-event.html">Suggest an event</a></p>\n'
@@ -182,7 +207,7 @@ def calendar_page(site):
 <p id="none"{" hidden" if events else ""}>Nothing on the calendar just yet. Check back soon.</p>
 <button type="button" id="jump" hidden></button>
 {suggest}</section>
-</div>"""
+</div>{annual_band(site["annual"])}"""
     return page(site, "calendar.html", "Calendar of events | Goonieville",
                 "Festivals, art walks, talks and other events in Astoria, Oregon.",
                 body, event_data(events) + '<script src="assets/events.js"></script>\n')
@@ -246,7 +271,7 @@ def listing_card(l, section):
 def section_page(site, s):
     items = [l for l in site["listings"] if s["id"] in l["sections"]]
     cards = "".join(listing_card(l, s) for l in items) or "<p>Nothing listed here yet.</p>"
-    note = f'<div class="note">{paras(s.get("note"))}</div>' if s.get("note") else ""
+    note = f'<div class="note">{note_html(s.get("note"))}</div>' if s.get("note") else ""
     body = f"""<section class="title"><div class="wrap"><h1>{esc(s["name"])}</h1>{paras(s.get("intro"))}</div></section>
 <div class="wrap listings"><div class="cards">{cards}</div>{note}</div>"""
     return page(site, s["id"] + ".html", f'{s["name"]} | Goonieville', s.get("teaser") or s.get("intro"), body)

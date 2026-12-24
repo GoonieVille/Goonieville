@@ -1,0 +1,42 @@
+{
+  "publish": true,
+  "heading": "Every year in Astoria",
+  "intro": "Astoria hosts a few unique and interesting events throughout the year. Dates go on the calendar above once we've checked them.",
+  "events": [
+    {
+      "name": "Festival of Dark Arts",
+      "when": "February",
+      "link": "https://fortgeorgebrewery.com/festival-of-dark-arts/"
+    },
+    {
+      "name": "FisherPoets Gathering",
+      "when": "February",
+      "link": "https://www.fisherpoets.org/"
+    },
+    {
+      "name": "Astoria Crab, Seafood and Wine Festival",
+      "when": "April/May",
+      "link": "https://astoriacrabfest.com/"
+    },
+    {
+      "name": "Astoria Sunday Market",
+      "when": "Sundays from Mother's Day to mid-October",
+      "link": "https://astoriasundaymarket.com/"
+    },
+    {
+      "name": "Astoria Scandinavian Midsummer Festival",
+      "when": "Typically the middle of June",
+      "link": "https://astoriascanfest.com/"
+    },
+    {
+      "name": "Lupulin Ecstasy",
+      "when": "June",
+      "link": "https://fortgeorgebrewery.com/visit/events/lupulinecstasy/"
+    },
+    {
+      "name": "Astoria International Film Festival",
+      "when": "Fall",
+      "link": "https://astoriainternationalfilmfestival.com/"
+    }
+  ]
+}

@@ -30,14 +30,5 @@ jobs:
           python-version: "3.12"
       - name: Install Pillow and PyYAML
         run: pip install pillow pyyaml
-      - name: Build the pages
-        run: python scripts/build_site.py
-      - name: Commit if changed
-        run: |
-          git config user.name "cms-bot"
-          git config user.email "cms-bot@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -m "Rebuild site from Pages CMS content"
-          git pull --rebase origin main
-          git push
+      - name: Build the pages and save them
+        run: bash scripts/publish.sh
