@@ -41,12 +41,11 @@
   const monthName = (m) => `${MONTHS[m % 12]} ${Math.floor(m / 12)}`;
   const first = toMonth(today);
   const last = Math.max(...all.map((e) => toMonth(e.end)));
-  const area = $('area');
   const type = $('type');
   let month = first;
   let day = null;
 
-  const matching = () => all.filter((e) => (!area.value || e.area === area.value) && (!type.value || e.type === type.value));
+  const matching = () => all.filter((e) => !type.value || e.type === type.value);
   const inMonth = (e, m) => toMonth(e.start) <= m && toMonth(e.end) >= m;
   const onDay = (e, d) => e.start <= d && e.end >= d;
   const nextWith = (events, from) => {
@@ -78,9 +77,9 @@
     const shown = events.filter((e) => (day ? onDay(e, day) : inMonth(e, month)));
     all.forEach((e) => { e.li.hidden = !shown.includes(e); });
     $('heading').textContent = day ? `${MONTHS[month % 12]} ${Number(day.slice(8))}` : `All of ${MONTHS[month % 12]}`;
-    $('clear').hidden = !(day || area.value || type.value);
+    $('clear').hidden = !(day || type.value);
     $('none').hidden = shown.length > 0;
-    $('none').textContent = 'Nothing listed for this month and these filters.';
+    $('none').textContent = 'Nothing listed for this month and type.';
     const m = shown.length ? null : nextWith(events, first);
     const later = shown.length ? null : nextWith(events, month + 1) ?? m;
     $('jump').hidden = later === null;
@@ -90,12 +89,6 @@
     }
   }
   function go(m) { month = m; day = null; draw(); }
-  // An address such as calendar.html#long-beach-peninsula opens that area at its next event.
-  function fromAddress() {
-    const id = location.hash.slice(1);
-    if ([...area.options].some((o) => o.value === id)) area.value = id;
-    go(nextWith(matching(), first) ?? first);
-  }
 
   $('prev').onclick = () => go(month - 1);
   $('next').onclick = () => go(month + 1);
@@ -106,9 +99,9 @@
     draw();
     $('days').querySelector(`[data-date="${date}"]`).focus();
   };
-  area.onchange = type.onchange = () => { day = null; draw(); };
-  $('clear').onclick = () => { area.value = ''; type.value = ''; day = null; draw(); $('area').focus(); };
-  addEventListener('hashchange', fromAddress);
+  type.onchange = () => { day = null; draw(); };
+  $('clear').onclick = () => { type.value = ''; day = null; draw(); type.focus(); };
   $('tools').hidden = false;
-  fromAddress();
+  // Open on the first month that has something in it.
+  go(nextWith(all, first));
 })();

@@ -9,7 +9,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
-h1,h2,h3,.brand,.areas b,.date b{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1,h2,h3,.brand,.date b{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.08;margin:0}
 p{margin:0}
 a{color:var(--teal)}
 a:hover{color:var(--red)}
@@ -53,17 +53,9 @@ footer a,footer a:hover{color:var(--yellow);font-weight:600}
 .teal{background:var(--teal);color:#fff}
 .yellow{background:var(--yellow)}
 .yellow p{font-size:18px;max-width:620px;margin-top:8px}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:24px}
-.areas a{display:flex;flex-direction:column;background:#fff;color:var(--ink);text-decoration:none;border-radius:6px;padding:18px;transition:background .15s}
-.band .areas a:hover{background:var(--yellow)}
-.areas b{font-size:23px}
-.areas span{margin:6px 0 14px}
-.areas strong{margin-top:auto;font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
-.areas strong::after{content:"→";display:inline-block;margin-left:8px;transition:transform .15s}
-.areas a:hover strong{color:var(--ink)}
-.areas a:hover strong::after{transform:translateX(4px)}
 .cats{display:flex;flex-wrap:wrap;gap:36px}
-.cats div{flex:1 1 260px;border-top:1px solid var(--line);padding-top:16px}
+.cats div{flex:1 1 260px;border-top:3px solid var(--yellow);padding-top:16px}
+.cats .more,.cats .more:hover{color:var(--yellow)}
 .cats h3{font-size:28px}
 .cats p{margin:8px 0 6px}
 

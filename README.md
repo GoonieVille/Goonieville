@@ -1,7 +1,7 @@
 # Goonieville.com
 
-A community guide to events, shopping, things to do and places to stay, from Garibaldi, Oregon to
-Raymond, Washington. Food and drink live on [Astoria.food](https://astoria.food).
+A community guide to events, shopping, things to do and places to stay in Astoria, Oregon.
+Food and drink live on [Astoria.food](https://astoria.food).
 
 It works the way Astoria.food does. Content is edited in [Pages CMS](https://app.pagescms.org), and
 saving there starts a GitHub Action that rebuilds the pages.
