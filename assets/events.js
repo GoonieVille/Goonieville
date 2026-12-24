@@ -2,6 +2,7 @@
 // calendar page, runs the month grid and the filters.
 (() => {
   const $ = (id) => document.getElementById(id);
+  document.querySelector('.needs')?.remove();
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
     'September', 'October', 'November', 'December'];
   // Today on the coast, whatever the visitor's time zone, as YYYY-MM-DD.

@@ -211,7 +211,7 @@ def calendar_page(site):
 <label for="type">Type</label><select id="type"><option value="">All types</option>{types}</select>
 </aside>
 <section>
-<div class="headrow"><h2 id="heading">Coming up</h2><button type="button" id="clear" hidden>Clear filters</button></div>
+{needs_scripts("The month view and the type filter need JavaScript. If your browser blocks scripts, please allow goonieville.com. Every event is listed below either way.") if events else ""}<div class="headrow"><h2 id="heading">Coming up</h2><button type="button" id="clear" hidden>Clear filters</button></div>
 <ul class="events" id="events">{"".join(event_item(e) for e in events)}</ul>
 <p id="none"{" hidden" if events else ""}>Nothing on the calendar just yet. Check back soon.</p>
 <button type="button" id="jump" hidden></button>
@@ -220,6 +220,11 @@ def calendar_page(site):
     return page(site, "calendar.html", "Calendar of events | Goonieville",
                 "Festivals, art walks, talks and other events in Astoria, Oregon.",
                 body, event_data(events) + '<script src="assets/events.js"></script>\n')
+
+
+def needs_scripts(text):
+    # In the page from the start, so it shows however scripts are blocked. The page's own script removes it.
+    return f'<p class="needs">{text}</p>\n'
 
 
 def suggest_page(site):
@@ -233,9 +238,10 @@ def suggest_page(site):
     types = "".join(f"<option>{t}</option>" for t in EVENT_TYPES)
     ready = not site["preview"]   # the service only answers goonieville.com
     check = f'<div class="cf-turnstile" data-sitekey="{esc(TURNSTILE_KEY)}"></div>' if ready else '<p class="tag">Preview: this form does not send anything yet.</p>'
+    needs = needs_scripts("This form needs JavaScript for its spam check. If your browser blocks scripts, please allow goonieville.com and challenges.cloudflare.com, then reload the page before you fill it in.") if ready else ""
     body = f"""<section class="title red"><div class="wrap"><h1>Suggest an event</h1><p>Know about something happening in Astoria? Tell us, and we'll check it before it goes on the calendar.</p></div></section>
 <div class="wrap suggest">
-<form id="suggest" action="{esc(SUGGEST_URL if ready else "")}" method="post">
+{needs}<form id="suggest" action="{esc(SUGGEST_URL if ready else "")}" method="post">
 <label for="name">Name of the event</label><input id="name" name="name" required maxlength="120">
 <div class="pair"><div><label for="start">Date</label><input id="start" name="start" type="date" required></div>
 <div><label for="end">Last day <span>(if it runs longer than one day)</span></label><input id="end" name="end" type="date"></div></div>

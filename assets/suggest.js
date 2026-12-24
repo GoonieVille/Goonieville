@@ -3,6 +3,12 @@
   const $ = (id) => document.getElementById(id);
   const form = $('suggest');
   const button = form.querySelector('[type=submit]');
+  // The note about scripts comes back if the spam check is still missing once the page has loaded.
+  const needs = document.querySelector('.needs');
+  if (needs) {
+    needs.hidden = true;
+    addEventListener('load', () => { needs.hidden = Boolean(window.turnstile); });
+  }
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const sorry = "Sorry, that didn't go through. Your answers are still here, so please try again in a minute.";
   $('start').min = $('end').min = today;
