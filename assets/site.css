@@ -116,9 +116,7 @@ footer .links a{padding:0}
 .suggest form .small,.suggest .button,.suggest form .tag,.cf-turnstile{margin-top:18px}
 .suggest .button{border:0;display:block}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:20px;align-items:end}
-/* "Needs JavaScript" notes wait a moment, so they don't flash up while the page's script loads. */
-.needs{max-width:640px;margin:0 0 24px;padding:14px 18px;border-left:5px solid var(--red);font-weight:600;animation:needs .01s 1s backwards}
-@keyframes needs{from{max-height:0;margin:0;padding:0;overflow:hidden;visibility:hidden}}
+.needs{max-width:640px;margin:0 0 24px;padding:14px 18px;border-left:5px solid var(--red);font-weight:600}
 #problem{color:var(--red);font-weight:600;margin-top:12px}
 #thanks h2{font-size:38px}
 #thanks p{margin:8px 0 20px}
