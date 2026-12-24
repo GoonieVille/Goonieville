@@ -1,0 +1,30 @@
+name: Approve or reject events
+
+# Started by the Approve, Reject and "Approve all pending" buttons in Pages CMS (see .pages.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Sent by Pages CMS
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+# No concurrency group: GitHub would drop all but the newest waiting run, and with it an approval.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow and PyYAML
+        run: pip install pillow pyyaml
+      - name: Change the status, build the pages and save them
+        # The payload is left out of env on purpose (see set_status.py).
+        run: bash scripts/publish.sh python scripts/set_status.py

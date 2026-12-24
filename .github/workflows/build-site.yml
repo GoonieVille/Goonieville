@@ -31,20 +31,4 @@ jobs:
       - name: Install Pillow and PyYAML
         run: pip install pillow pyyaml
       - name: Build the pages and save them
-        # A save in Pages CMS can land while this runs, which makes GitHub refuse the push.
-        # Start again from the newest content when that happens.
-        run: |
-          git config user.name "cms-bot"
-          git config user.email "cms-bot@users.noreply.github.com"
-          for try in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard FETCH_HEAD
-            python scripts/build_site.py
-            git add -A
-            git diff --cached --quiet && exit 0
-            git commit -m "Rebuild site from Pages CMS content"
-            git push origin HEAD:main && exit 0
-            sleep $((try * 2))
-          done
-          echo "::error::The pages could not be saved after 5 tries."
-          exit 1
+        run: bash scripts/publish.sh

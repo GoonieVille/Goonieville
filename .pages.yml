@@ -16,8 +16,39 @@ content:
   format: json
   filename: '{fields.start}-{primary}.json'
   icon: Calendar03
-  description: New events arrive as Pending. Open one, check it against its source, change the status to Approved or Rejected
-    and save. Only Approved events show on the site. Keep rejected ones, so they are not suggested again.
+  description: New events arrive as Pending. Open one, check it against its source, then press Approve or Reject at the top.
+    Or change the status and save. Only Approved events show on the site. Keep rejected ones, so they are not suggested again.
+  actions:
+  - name: approve
+    label: Approve
+    icon: CheckmarkCircle02
+    workflow: event-status.yml
+    ref: main
+    scope: entry
+    confirm: false
+  - name: reject
+    label: Reject
+    icon: CancelCircle
+    workflow: event-status.yml
+    ref: main
+    scope: entry
+    confirm: false
+  - name: approve-all
+    label: Approve all pending
+    icon: CheckmarkCircle02
+    workflow: event-status.yml
+    ref: main
+    scope: collection
+    confirm:
+      title: Approve every pending event?
+      message: They go on the site within a minute or two, including any you haven't read. Suggestions sent in by visitors
+        are skipped unless you tick the box below.
+      button: Approve all
+    fields:
+    - name: include_visitors
+      label: Also approve suggestions from visitors, which nobody has checked
+      type: checkbox
+      default: false
   view:
     fields:
     - name
@@ -121,6 +152,43 @@ content:
     type: string
     description: Filled in automatically a minute or two after you save. Says why if an approved event is not showing.
     readonly: true
+- name: annual
+  label: Yearly events
+  type: file
+  path: content/annual.json
+  format: json
+  icon: RepeatOne01
+  fields:
+  - name: publish
+    label: Show below the calendar
+    type: boolean
+    default: true
+  - name: heading
+    label: Heading
+    type: string
+  - name: intro
+    label: Intro text
+    type: text
+  - name: events
+    label: Events
+    type: object
+    description: Events that come back every year. Drag to change the order.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {name}'
+    fields:
+    - name: name
+      label: Name
+      type: string
+      required: true
+    - name: when
+      label: When
+      type: string
+      description: 'For example: February, or the middle of June.'
+    - name: link
+      label: Link
+      type: string
 - name: listings
   label: Listings
   type: collection
@@ -260,7 +328,8 @@ content:
     - name: note
       label: Note below the listings
       type: text
-      description: 'Optional. Links: [link text](https://example.com). Italics: *word*. Leave a blank line between paragraphs.'
+      description: 'Optional. Start a paragraph with ## to make it a heading. Links: [link text](https://example.com). Italics:
+        *word*. Leave a blank line between paragraphs.'
     - name: teaser
       label: Text on the home page
       type: text
