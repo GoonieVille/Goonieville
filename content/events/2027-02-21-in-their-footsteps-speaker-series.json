@@ -1,15 +1,12 @@
 {
   "name": "In Their Footsteps speaker series",
-  "status": "Pending",
-  "on_site": "",
+  "status": "Approved",
+  "check": "Date worked out from \"every third Sunday\". Not confirmed by the organizer.",
+  "source": "https://www.beachconnection.net/cal.htm",
   "start": "2027-02-21",
   "end": "",
   "time": "1 pm",
   "venue": "Fort Clatsop Visitor Center",
   "town": "Astoria",
-  "type": "Talks",
-  "description": "",
-  "link": "",
-  "source": "https://www.beachconnection.net/cal.htm",
-  "check": "Date worked out from \"every third Sunday\". Not confirmed by the organizer."
+  "type": "Talks"
 }
