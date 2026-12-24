@@ -26,4 +26,4 @@ This repository is public, so Pending events and the "What to check" notes can b
 
     pip install pillow pyyaml
     python scripts/build_site.py
-    python scripts/build_site.py --preview /tmp/preview   # also shows Pending events, tagged
+    python scripts/build_site.py --preview /tmp/preview   # also shows Pending events

@@ -20,7 +20,7 @@ Housekeeping it does in content/ and .pages.yml:
 
     python scripts/build_site.py                    build the site
     python scripts/build_site.py --preview FOLDER   build a copy in FOLDER that also shows Pending
-                                                    events, each tagged, and the "Suggest an
+                                                    events and the "Suggest an
                                                     event" form; changes nothing else
 """
 import argparse

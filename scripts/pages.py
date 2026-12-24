@@ -110,11 +110,10 @@ def event_item(e, hidden=False):
     place = ", ".join(x for x in [esc(e.get("venue")), esc(e["town"])] if x)
     link = web_url(e.get("link")) or web_url(e.get("source"))
     small = [esc(e.get("type"))] + ([f'<a href="{esc(link)}">Event details<span class="sr"> for {esc(e["name"])}</span></a>'] if link else [])
-    tag = ' <span class="tag">Pending</span>' if e.get("status") == "Pending" else ""
     about = f'<div class="about">{paras(e.get("description"))}</div>' if e.get("description") else ""
     return (f'<li class="event" data-start="{e["start"]}" data-end="{e["end"]}" data-type="{esc(e.get("type"))}"{" hidden" if hidden else ""}>'
             f'<div class="date"><span>{mon}</span> <b>{num}</b> <small>{dow}</small></div>'
-            f'<div><h3>{esc(e["name"])}{tag}</h3>'
+            f'<div><h3>{esc(e["name"])}</h3>'
             f'<p>{" · ".join(x for x in [esc(e.get("time")), place] if x)}</p>{about}'
             f'<p class="small">{" · ".join(x for x in small if x)}</p></div></li>')
 
