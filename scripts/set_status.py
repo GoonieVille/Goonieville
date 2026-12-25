@@ -10,9 +10,6 @@ import os
 
 import build_site as site
 
-# How the "Suggest an event" service (worker/suggest.js) marks what visitors send in.
-VISITOR = "Suggested by a visitor on the website."
-
 
 def set_status(path, status):
     e = site.load(path)
@@ -20,13 +17,6 @@ def set_status(path, status):
         e["status"] = status
         site.save(path, e)
         print(f"{status}: {os.path.basename(path)}")
-
-
-def waiting(e, include_visitors):
-    """Pending, not over yet, and not from a visitor unless those were asked for."""
-    end = site.day(e.get("end")) or site.day(e.get("start"))
-    return (e.get("status") == "Pending" and end and end >= site.TODAY
-            and (include_visitors or VISITOR not in site.text(e.get("check"))))
 
 
 def main(payload):
@@ -39,11 +29,12 @@ def main(payload):
         if not name:
             raise SystemExit("That event isn't in content/events.")
         set_status(os.path.join(folder, name), "Approved" if button == "approve" else "Rejected")
-    elif button == "approve-all":
-        include_visitors = (payload.get("inputs") or {}).get("include_visitors") in (True, "true")
+    elif button == "approve-selected":
+        ticks = payload.get("inputs") or {}
         for name in names:
             path = os.path.join(folder, name)
-            if waiting(site.load(path), include_visitors):
+            # An event that was rejected or approved since the window was opened is left alone.
+            if ticks.get(site.tick_name(path)) in (True, "true") and site.load(path).get("status") == "Pending":
                 set_status(path, "Approved")
     else:
         raise SystemExit("Unknown button.")
