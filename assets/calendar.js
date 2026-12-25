@@ -59,7 +59,8 @@
   const button = (className, content, onclick) => make('button', className, content, { type: 'button', onclick });
 
   function drawDay(day, events) {
-    const found = within(events, day, day);
+    // Newest start first, so a month-long show doesn't push the day's own events into "more".
+    const found = within(events, day, day).sort((a, b) => b.start.localeCompare(a.start));
     const open = () => go('day', day);
     const number = button('number', view === 'week'
       ? [make('span', '', DAYS[weekday(day)].slice(0, 3)), ' ', make('b', '', String(dayNumber(day)))]
