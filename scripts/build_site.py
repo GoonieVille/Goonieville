@@ -200,9 +200,9 @@ def load_listings(sections, out_root, housekeeping, with_drafts):
             l["last_updated"] = TODAY.isoformat()
         l.setdefault("publish", True)   # without it, the switch in Pages CMS could show as off
         draft = l["publish"] is False
-        l["status"] = ("Draft: needs your review" if draft else
+        l["status"] = ("Draft" if draft else
                        "Live" if any(s["id"] in tags and s.get("publish", True) is not False for s in sections) else
-                       "Not live: its section is off")
+                       "Not live")
         if housekeeping:
             save(path, l)
         if draft and not with_drafts:
