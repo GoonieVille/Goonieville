@@ -75,25 +75,72 @@ footer a,footer a:hover{color:var(--yellow);font-weight:600}
 .title h1{font-size:clamp(36px,5vw,50px)}
 .title p{margin-top:8px;font-size:18px;max-width:760px}
 .title p a{color:#fff}
-.cal{display:flex;flex-wrap:wrap;gap:40px;padding:36px var(--side) 56px;max-width:calc(1180px + 2 * var(--side))}
-.cal aside{flex:1 1 300px}
-.cal>section{flex:999 1 480px;min-width:min(100%,300px)}
-.cal h2{font-size:26px}
-.cal .headrow{min-height:44px}
-.cal button:not(.days button){padding:0 16px}
-.month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.month button{font-size:20px}
-.month button:disabled{opacity:.35;cursor:default}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
-.days span{color:var(--muted);font-size:14px}
-.days button{border:0;padding:0;background:var(--red);color:#fff;font-weight:600}
-.days button:disabled{background:#eef3f2;color:var(--muted);font-weight:400;cursor:default}
-.days button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
-.cal aside .small{margin:10px 0 22px}
-.cal label{display:block;font-weight:600}
-.cal select{width:100%;padding:8px 10px;margin:4px 0 16px}
+.cal{padding:36px var(--side) 56px;max-width:calc(1180px + 2 * var(--side))}
+.calbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.calbar h2{font-size:32px}
+#heading:focus{outline:0;box-shadow:none}
+#tools{display:flex;flex-wrap:wrap;gap:10px}
+#tools>:is(button,select){padding:0 14px}
+.cal button:disabled{opacity:.4;cursor:default}
+.views{display:flex}
+.views button{padding:0 16px;border-radius:0;margin-left:-1px}
+.views button:first-child{border-radius:4px 0 0 4px;margin:0}
+.views button:last-child{border-radius:0 4px 4px 0}
+.views button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+/* The arrows run down both sides of whichever view is open. Without scripts there is only the list. */
+.on .board{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;margin-top:16px}
+.side{grid-row:1;border:0;background:var(--teal);padding:0}
+.side::before{content:'';display:inline-block;width:16px;height:16px;border:solid #fff;border-width:0 0 4px 4px;transform:translateX(3px) rotate(45deg)}
+#next::before{transform:translateX(-3px) rotate(225deg)}
+#prev{border-radius:4px 0 0 4px}
+#next{grid-column:3;border-radius:0 4px 4px 0}
+.side:hover:enabled{background:var(--deep)}
+.on .below{grid-column:1/-1}
+.on:not([data-view=day]) .events{display:none}
+.on[data-view=day] :is(#grid,.below){grid-area:1/2}
+.on[data-view=day] .below{min-height:300px;padding:4px 24px 20px;border:1px solid var(--line);border-width:1px 0}
+.on[data-view=day] :is(.events,#none){margin-top:0}
+.on[data-view=day] :is(.event:not(.event:not([hidden])~.event),#none){border-top:0}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-width:1px 0}
+#calendar:not(.on) #grid,[data-view=day] #grid{display:none}
+.dow{background:#fff;color:var(--muted);font-size:14px;font-weight:600;text-align:center;padding:6px 0}
+.blank{background:#f3f6f5}
+.day{position:relative;background:#fff;min-height:112px;padding:4px;display:flex;flex-direction:column;gap:4px}
+[data-view=week] .day{min-height:320px}
+.day:hover{background:#eef5f4}
+.past{background:#f3f6f5;color:var(--muted)}
+.number{align-self:flex-start;border:0;background:none;min-height:30px;min-width:30px;padding:0 6px;font-weight:600}
+.number::after{content:'';position:absolute;inset:0}
+.number[aria-current]{background:var(--yellow);color:var(--ink);border-radius:15px}
+.number b{font-size:20px}
+.chip{position:relative;z-index:1;border:0;border-left:4px solid var(--red);border-radius:3px;background:#fbe9e5;color:var(--ink);min-height:28px;padding:4px 6px;font-size:14px;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.chip:hover{background:var(--red);color:#fff}
+.chip span{display:block;margin-top:4px}
+.rest{border-color:transparent;background:none;font-weight:600}
+.dots{display:none}
+@media(max-width:940px){
+  [data-view=week] #grid{grid-template-columns:minmax(0,1fr)}
+  [data-view=week] .day{min-height:52px}
+}
+@media(max-width:760px){
+  .calbar h2{font-size:26px}
+  #tools{width:100%}
+  #type{flex:1}
+  .on .board{grid-template-columns:32px minmax(0,1fr) 32px}
+  .side::before{width:13px;height:13px}
+  [data-view=month] .day{min-height:52px;padding:2px 0;align-items:center;gap:2px}
+  [data-view=month] .number{align-self:center}
+  [data-view=month] .chip{display:none}
+  .dots{display:flex;gap:3px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .on[data-view=month] .events{display:block}
+  .on[data-view=day] .below{padding-inline:12px}
+  .on[data-view=day] .event{gap:12px}
+  .on[data-view=day] .date{width:64px}
+  .on[data-view=day] .date b{font-size:24px}
+}
 #none{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
-#jump{margin-top:16px}
+#jump{margin-top:16px;padding:8px 16px}
 
 .listings{padding:40px var(--side) 56px;max-width:calc(1180px + 2 * var(--side))}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px}

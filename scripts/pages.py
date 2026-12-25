@@ -2,11 +2,14 @@
 
 Links between pages are relative, so the site works on goonieville.com and on a github.io address.
 """
+import hashlib
 import html
 import json
+import os
 import re
 from urllib.parse import quote
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://goonieville.com"
 FOOD = "https://astoria.food"
 GENERATED = "<!-- Built by scripts/build_site.py. Edit the content in Pages CMS, not this file. -->"
@@ -65,6 +68,12 @@ def categories(site):
     return site["sections"] + [{**more, "id": "more", "name": more.get("heading") or "More"}]
 
 
+def versioned(name):
+    """A script or style sheet's address with its version, so a browser never pairs a new page with an old copy."""
+    with open(os.path.join(ROOT, "assets", name), "rb") as f:
+        return f"assets/{name}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
+
+
 def page(site, name, title, description, body, script=""):
     def link(href, label):
         current = ' aria-current="page"' if href == name else ""
@@ -87,7 +96,7 @@ def page(site, name, title, description, body, script=""):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="{versioned("site.css")}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -177,7 +186,7 @@ def home_page(site):
 <div><h2>{esc(home.get("food_heading"))}</h2>{paras(home.get("food_text"))}</div>
 <a class="button dark" href="{FOOD}">Go to Astoria.food</a></div></section>"""
     return page(site, "index.html", "Goonieville: events and things to do in Astoria, Oregon", home.get("intro"),
-                body, '<script src="assets/events.js"></script>\n')
+                body, f'<script src="{versioned("events.js")}"></script>\n')
 
 
 def annual_band(annual):
@@ -203,23 +212,23 @@ def calendar_page(site):
     types = "".join(f"<option>{esc(t)}</option>" 
                     for t in sorted({e["type"] for e in events if e.get("type")}, key=lambda t: (t == "Other", t)))
     body = f"""<section class="title red"><div class="wrap"><h1>Calendar of events</h1></div></section>
-<div class="wrap cal">
-<aside id="tools" hidden>
-<div class="month"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="month" aria-live="polite"></h2><button type="button" id="next" aria-label="Next month">›</button></div>
-<div class="days" id="days"></div>
-<p class="small">Red days have events. Pick one to see just that day.</p>
-<label for="type">Type</label><select id="type"><option value="">All types</option>{types}</select>
-</aside>
-<section>
-{needs_scripts("The month view and the type filter need JavaScript. If your browser blocks scripts, please allow goonieville.com. Every event is listed below either way.") if events else ""}<div class="headrow"><h2 id="heading">Coming up</h2><button type="button" id="clear" hidden>Clear filters</button></div>
-<ul class="events" id="events">{"".join(event_item(e) for e in events)}</ul>
+<div class="wrap cal" id="calendar">
+{needs_scripts("The month, week and day views need JavaScript. If your browser blocks scripts, please allow goonieville.com. Every event is listed below either way.") if events else ""}<div class="calbar"><h2 id="heading" tabindex="-1" aria-live="polite">Coming up</h2>
+<div id="tools" hidden><div class="views" role="group" aria-label="Show by"><button type="button" value="month">Month</button><button type="button" value="week">Week</button><button type="button" value="day">Day</button></div>
+<button type="button" id="today">Today</button>
+<select id="type" aria-label="Type of event"><option value="">All types</option>{types}</select></div></div>
+<div class="board">
+<button type="button" id="prev" class="side" hidden></button>
+<div id="grid"></div>
+<button type="button" id="next" class="side" hidden></button>
+<div class="below"><ul class="events" id="events">{"".join(event_item(e) for e in events)}</ul>
 <p id="none"{" hidden" if events else ""}>Nothing on the calendar just yet. Check back soon.</p>
-<button type="button" id="jump" hidden></button>
-{suggest}</section>
-</div>{annual_band(site["annual"])}"""
+<button type="button" id="jump" hidden></button></div>
+</div>
+{suggest}</div>{annual_band(site["annual"])}"""
     return page(site, "calendar.html", "Calendar of events | Goonieville",
                 "Festivals, art walks, talks and other events in Astoria, Oregon.",
-                body, event_data(events) + '<script src="assets/events.js"></script>\n')
+                body, event_data(events) + f'<script src="{versioned("calendar.js")}"></script>\n')
 
 
 def needs_scripts(text):
@@ -262,7 +271,7 @@ def suggest_page(site):
     turnstile = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n' if ready else ""
     return page(site, "suggest-an-event.html", "Suggest an event | Goonieville",
                 "Tell us about an event in Astoria, Oregon.", body,
-                '<script src="assets/suggest.js"></script>\n' + turnstile)
+                f'<script src="{versioned("suggest.js")}"></script>\n' + turnstile)
 
 
 # ---------- listings ----------
