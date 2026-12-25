@@ -10,12 +10,10 @@
   "website": "https://astoriamuseums.org/explore/heritage-museum/",
   "address": "1618 Exchange St",
   "town": "Astoria",
-  "photo": "",
-  "photo_alt": "",
-  "summary": "Local history in Astoria's old City Hall, built in 1904 and 1905. Exhibits cover the area's Native American tribes, the founding of Astoria, the immigrants who came to Clatsop County, and the town's history of vice and virtue.",
+  "summary": "Local history in Astoria's old City Hall, built in 1904 and 1905. Exhibits cover the area's Native American tribes, the founding of Astoria, the immigrants who came to Clatsop County, and the town's history of vice and virtue. Be sure to have them tell you about the Elks lodge next door. You'll especially want to hear about the top floor and the hidden door.",
   "featured": false,
   "recommended": false,
   "notes": "Draft written by Claude from: https://astoriamuseums.org/explore/heritage-museum/ (which calls it the Heritage Museum)",
-  "last_updated": "2026-12-24",
-  "status": "Draft"
+  "status": "Draft",
+  "last_updated": "2026-12-24"
 }
