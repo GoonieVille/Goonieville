@@ -1,7 +1,7 @@
 {
   "name": "Next Stop Comedy",
-  "status": "Pending",
-  "on_site": "",
+  "status": "Approved",
+  "on_site": "Yes",
   "start": "2027-01-29",
   "end": "",
   "time": "7 to 8:30 pm",
