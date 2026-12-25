@@ -26,6 +26,10 @@ EVENT_TYPES = ["Arts", "Family", "Festivals", "Markets", "Music", "Outdoors", "S
 SUGGEST_URL = "https://goonieville-suggest.goonievilleoregon.workers.dev"
 TURNSTILE_KEY = "0x4AAAAAAHAJEXsBqttgrlYp"
 
+# Visit counts, without cookies: https://goonieville.goatcounter.com. Read each week by analytics.py.
+# While this is empty, nothing is counted.
+GOATCOUNTER = "goonieville"
+
 
 def esc(s):
     return html.escape(str(s or "").strip())
@@ -37,6 +41,12 @@ def web_url(u):
     if u and not re.match(r"[a-z][a-z0-9+.-]*:", u, re.I):
         u = "https://" + u
     return u if re.match(r"https?://", u, re.I) else None
+
+
+def counted(kind, name):
+    """Attributes that make GoatCounter count clicks on a link."""
+    slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"['’]", "", str(name).lower())).strip("-")
+    return f' data-goatcounter-click="{esc(kind.lower().replace(" ", "-"))}/{slug}" data-goatcounter-title="{esc(kind)}: {esc(name)}"'
 
 
 def md(s):
@@ -80,6 +90,9 @@ def page(site, name, title, description, body, script=""):
         return f'<a href="{href}"{current}>{esc(label)}</a>'
     nav = "\n".join([link("calendar.html", "Calendar")] + [link(s["id"] + ".html", s["name"]) for s in categories(site)])
     suggest = '<a href="suggest-an-event.html">Suggest an event</a>\n' if site["suggest"] else ""
+    # The preview isn't counted.
+    count = ("" if site["preview"] or not GOATCOUNTER else
+             f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n')
     canonical = SITE + "/" + ("" if name == "index.html" else name)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -104,7 +117,7 @@ def page(site, name, title, description, body, script=""):
 <a class="brand" href="index.html">Goonieville</a>
 <nav aria-label="Main">
 {nav}
-<a class="food" href="{FOOD}">Food and drink</a>
+<a class="food" href="{FOOD}"{counted("Astoria.food", "menu")}>Food and drink</a>
 </nav>
 </div></header>
 <main id="main">
@@ -112,9 +125,9 @@ def page(site, name, title, description, body, script=""):
 </main>
 <footer><div class="wrap">
 <p>{md(site["home"].get("footer"))}</p>
-<div class="links">{suggest}<a href="{FOOD}">Eating out? See Astoria.food</a></div>
+<div class="links">{suggest}<a href="{FOOD}"{counted("Astoria.food", "footer")}>Eating out? See Astoria.food</a></div>
 </div></footer>
-{script}</body>
+{script}{count}</body>
 </html>
 """
 
@@ -135,7 +148,7 @@ def event_item(e, hidden=False):
     mon, num, dow = date_parts(e)
     place = ", ".join(x for x in [esc(e.get("venue")), esc(e["town"])] if x)
     link = web_url(e.get("link")) or web_url(e.get("source"))
-    small = [esc(e.get("type"))] + ([f'<a href="{esc(link)}">Event details<span class="sr"> for {esc(e["name"])}</span></a>'] if link else [])
+    small = [esc(e.get("type"))] + ([f'<a href="{esc(link)}"{counted("Event details", e["name"])}>Event details<span class="sr"> for {esc(e["name"])}</span></a>'] if link else [])
     about = f'<div class="about">{paras(e.get("description"))}</div>' if e.get("description") else ""
     return (f'<li class="event" data-start="{e["start"]}" data-end="{e["end"]}" data-type="{esc(e.get("type"))}"{" hidden" if hidden else ""}>'
             f'<div class="date"><span>{mon}</span> <b>{num}</b> <small>{dow}</small></div>'
@@ -184,7 +197,7 @@ def home_page(site):
 <section class="band teal"><div class="wrap cats">{cats}</div></section>
 <section class="band yellow"><div class="wrap headrow">
 <div><h2>{esc(home.get("food_heading"))}</h2>{paras(home.get("food_text"))}</div>
-<a class="button dark" href="{FOOD}">Go to Astoria.food</a></div></section>"""
+<a class="button dark" href="{FOOD}"{counted("Astoria.food", "home page")}>Go to Astoria.food</a></div></section>"""
     return page(site, "index.html", "Goonieville: events and things to do in Astoria, Oregon", home.get("intro"),
                 body, f'<script src="{versioned("events.js")}"></script>\n')
 
@@ -284,9 +297,9 @@ def listing_card(l, section, h="h2"):
     sr = f'<span class="sr"> for {esc(l["name"])}</span>'
     links = []
     if web_url(l.get("website")):
-        links.append(f'<a href="{esc(web_url(l["website"]))}">Website{sr}</a>')
+        links.append(f'<a href="{esc(web_url(l["website"]))}"{counted("Website", l["name"])}>Website{sr}</a>')
     if section.get("show_directions"):
-        links.append(f'<a href="{esc(directions(l))}">Directions{sr}</a>')
+        links.append(f'<a href="{esc(directions(l))}"{counted("Directions", l["name"])}>Directions{sr}</a>')
     photo = f'<img src="{esc(quote(l["photo"]))}" alt="{esc(l.get("photo_alt"))}" loading="lazy">' if l.get("photo") else ""
     tag = ' <span class="tag">Recommended</span>' if l.get("recommended") else ""
     if l.get("draft"):   # only in the preview

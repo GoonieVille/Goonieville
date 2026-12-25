@@ -1,0 +1,234 @@
+"""Weekly site analytics for goonieville.com, run by the "Weekly analytics" GitHub Action every Saturday.
+
+Collects numbers from three places and writes reports/analytics.json (data) and reports/analytics.md
+(a short readable summary). The Saturday morning brief reads the summary from the public repo.
+It works the way Astoria.food's report does.
+
+Secrets (GitHub repo settings → Secrets and variables → Actions). Any that are missing are skipped:
+  GOATCOUNTER_API_KEY        GoatCounter API key with permission to read statistics
+  BING_WEBMASTER_API_KEY     Bing Webmaster Tools API key
+  GSC_SERVICE_ACCOUNT_JSON   the whole JSON key file of a Google Cloud service account with access to
+                             goonieville.com in Search Console (see scripts/connect_search_console.py)
+"""
+import datetime
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GOAT = "https://goonieville.goatcounter.com/api/v0"
+GSC_SITES = ["sc-domain:goonieville.com", "https://goonieville.com/"]   # first one the account can read is used
+BING_SITE = "https://goonieville.com/"
+TODAY = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+
+
+def get_json(url, headers=None, data=None, method=None):
+    req = urllib.request.Request(url, headers=headers or {}, data=data, method=method)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def week(end):
+    """7 days ending on `end` (inclusive) and the 7 days before that."""
+    start = end - datetime.timedelta(days=6)
+    return (start, end), (start - datetime.timedelta(days=7), start - datetime.timedelta(days=1))
+
+
+def pct(now, before):
+    if not before:
+        return None
+    return round((now - before) / before * 100)
+
+
+# ---------------- GoatCounter ----------------
+def goatcounter(key):
+    h = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    (s, e), (ps, pe) = week(TODAY - datetime.timedelta(days=1))
+
+    problems = []
+
+    def q(path, start, end, **extra):
+        params = {"start": start.isoformat() + "T00:00:00Z", "end": end.isoformat() + "T23:59:59Z", **extra}
+        for wait in (2, 5, None):   # GoatCounter allows 4 requests a second
+            time.sleep(0.5)
+            try:
+                return get_json(f"{GOAT}{path}?{urllib.parse.urlencode(params)}", h)
+            except urllib.error.HTTPError as err:
+                if wait and err.code not in (401, 403):
+                    time.sleep(wait)
+                    continue
+                problems.append(f"{path}: {err.code} {err.read().decode('utf-8', 'replace')[:120]}")
+                return {}
+
+    tot = q("/stats/total", s, e)
+    prev = q("/stats/total", ps, pe)
+    hits = q("/stats/hits", s, e, limit=100).get("hits", [])
+    refs = q("/stats/toprefs", s, e, limit=10).get("stats", [])
+    if not tot:   # without the total, a 0 would look like a real count
+        raise RuntimeError("; ".join(problems))
+    # GoatCounter counts each visitor once per page, and its total includes link clicks.
+    views, views_before = (t.get("total", 0) - t.get("total_events", 0) for t in (tot, prev))
+    pages, clicks = [], []
+    for x in hits:
+        if x.get("event"):
+            clicks.append({"what": x.get("title") or x.get("path"), "count": x.get("count", 0)})
+        else:
+            pages.append({"path": x.get("path"), "title": x.get("title") or "", "count": x.get("count", 0)})
+    daily = [{"day": d.get("day"), "total": d.get("daily", 0)} for d in tot.get("stats", [])]
+    return {
+        "period": f"{s} to {e}",
+        "views": views,
+        "views_prev_week": views_before if prev else None,
+        "change_pct": pct(views, views_before),
+        "clicks_total": tot.get("total_events", 0),
+        "daily": daily,
+        "top_pages": sorted(pages, key=lambda x: -x["count"])[:8],
+        "top_clicks": sorted(clicks, key=lambda x: -x["count"])[:8],
+        "problems": problems,
+        "top_referrers": sorted(({"name": r.get("name") or "(direct / unknown)", "count": r.get("count", 0)} for r in refs), key=lambda x: -x["count"])[:8],
+    }
+
+
+# ---------------- Google Search Console ----------------
+def gsc(sa_json):
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import Request
+
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(sa_json), scopes=["https://www.googleapis.com/auth/webmasters.readonly"])
+    creds.refresh(Request())
+    h = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
+    api = "https://www.googleapis.com/webmasters/v3/sites"
+    readable = {x["siteUrl"] for x in get_json(api, h).get("siteEntry", []) if x.get("permissionLevel") != "siteUnverifiedUser"}
+    site = next((x for x in GSC_SITES if x in readable), None)
+    if not site:
+        raise RuntimeError("the service account has no access to goonieville.com in Search Console yet")
+    url = f"{api}/{urllib.parse.quote(site, safe='')}/searchAnalytics/query"
+    (s, e), (ps, pe) = week(TODAY - datetime.timedelta(days=3))   # Google's data runs 2–3 days behind
+
+    def q(start, end, dims=None, limit=10):
+        body = {"startDate": start.isoformat(), "endDate": end.isoformat(), "rowLimit": limit}
+        if dims:
+            body["dimensions"] = dims
+        return get_json(url, h, json.dumps(body).encode(), "POST").get("rows", [])
+
+    def totals(rows):
+        r = rows[0] if rows else {}
+        return {"clicks": int(r.get("clicks", 0)), "impressions": int(r.get("impressions", 0)),
+                "ctr_pct": round(r.get("ctr", 0) * 100, 1), "avg_position": round(r.get("position", 0), 1) if r else None}
+
+    now, before = totals(q(s, e)), totals(q(ps, pe))
+    row = lambda r: {"key": r["keys"][0], "clicks": int(r.get("clicks", 0)), "impressions": int(r.get("impressions", 0)),
+                     "position": round(r.get("position", 0), 1)}
+    return {
+        "period": f"{s} to {e}",
+        **now,
+        "clicks_prev_week": before["clicks"], "impressions_prev_week": before["impressions"],
+        "top_queries": [row(r) for r in q(s, e, ["query"], 10)],
+        "top_pages": [row(r) for r in q(s, e, ["page"], 8)],
+    }
+
+
+# ---------------- Bing Webmaster Tools ----------------
+def bing_date(v):
+    m = re.search(r"/Date\((\d+)", str(v))
+    return datetime.datetime.fromtimestamp(int(m.group(1)) / 1000, datetime.timezone.utc).date() if m else None
+
+
+def bing(key):
+    base = "https://ssl.bing.com/webmaster/api.svc/json"
+    qs = lambda: urllib.parse.urlencode({"siteUrl": BING_SITE, "apikey": key})
+    traffic = get_json(f"{base}/GetRankAndTrafficStats?{qs()}").get("d") or []
+    (s, e), (ps, pe) = week(TODAY - datetime.timedelta(days=1))
+    def sums(a, b):
+        rows = [r for r in traffic if (d := bing_date(r.get("Date"))) and a <= d <= b]
+        return sum(r.get("Clicks", 0) for r in rows), sum(r.get("Impressions", 0) for r in rows)
+    c, i = sums(s, e)
+    pc, pi = sums(ps, pe)
+    queries = get_json(f"{base}/GetQueryStats?{qs()}").get("d") or []
+    latest = max((bing_date(r.get("Date")) for r in queries), default=None)
+    top = [r for r in queries if bing_date(r.get("Date")) == latest]
+    top.sort(key=lambda r: (-r.get("Clicks", 0), -r.get("Impressions", 0)))
+    return {
+        "period": f"{s} to {e}",
+        "clicks": c, "impressions": i, "clicks_prev_week": pc, "impressions_prev_week": pi,
+        "top_queries": [{"key": r.get("Query"), "clicks": r.get("Clicks", 0), "impressions": r.get("Impressions", 0),
+                         "position": r.get("AvgImpressionPosition")} for r in top[:10]],
+        "queries_week_of": latest.isoformat() if latest else None,
+    }
+
+
+# ---------------- summary ----------------
+def change(now, before):
+    p = pct(now, before)
+    return "" if p is None else f" ({'+' if p >= 0 else ''}{p}% vs. the week before)"
+
+
+def summary(out):
+    L = [f"# goonieville.com — weekly analytics ({out['generated']})", ""]
+    g = out.get("goatcounter")
+    L.append("## Visits (GoatCounter)")
+    if isinstance(g, dict) and "views" in g:
+        L.append(f"- {g['period']}: **{g['views']} page visits**{change(g['views'], g['views_prev_week'])}; {g['clicks_total']} link clicks.")
+        if g["top_pages"]:
+            L.append("- Top pages: " + "; ".join(f"{p['title'] or p['path']} ({p['count']})" for p in g["top_pages"][:5]))
+        if g["top_referrers"]:
+            L.append("- Came from: " + "; ".join(f"{r['name']} ({r['count']})" for r in g["top_referrers"][:5]))
+        if g["top_clicks"]:
+            L.append("- Most-clicked links: " + "; ".join(f"{c['what']} ({c['count']})" for c in g["top_clicks"][:5]))
+        if g.get("problems"):
+            L.append("- Some GoatCounter numbers failed: " + "; ".join(g["problems"]))
+    else:
+        L.append(f"- Not available: {g}")
+    for key, title in (("google", "Google Search"), ("bing", "Bing")):
+        s = out.get(key)
+        L += ["", f"## {title}"]
+        if isinstance(s, dict) and "clicks" in s:
+            L.append(f"- {s['period']}: **{s['clicks']} clicks** from search{change(s['clicks'], s['clicks_prev_week'])}, "
+                     f"shown in results {s['impressions']} times{change(s['impressions'], s['impressions_prev_week'])}"
+                     + (f", average position {s['avg_position']}" if s.get("avg_position") else "") + ".")
+            if s.get("top_queries"):
+                L.append("- Top searches: " + "; ".join(f"\"{q['key']}\" ({q['clicks']} clicks / {q['impressions']} views)" for q in s["top_queries"][:6]))
+            if s.get("top_pages"):
+                L.append("- Top pages in search: " + "; ".join(f"{p['key'].replace('https://goonieville.com', '') or '/'} ({p['clicks']}/{p['impressions']})" for p in s["top_pages"][:5]))
+            if not s.get("top_queries") and not s.get("impressions"):
+                L.append("- No search data yet (normal for the first few weeks).")
+        else:
+            L.append(f"- Not available: {s}")
+    L += ["", "Google's numbers run about 3 days behind; Bing updates in weekly batches."]
+    return "\n".join(L) + "\n"
+
+
+def main():
+    out = {"generated": TODAY.isoformat()}
+    sources = [("goatcounter", "GOATCOUNTER_API_KEY", goatcounter), ("google", "GSC_SERVICE_ACCOUNT_JSON", gsc),
+               ("bing", "BING_WEBMASTER_API_KEY", bing)]
+    for name, env, fn in sources:
+        secret = os.environ.get(env, "").strip()
+        if not secret:
+            out[name] = f"skipped — the {env} secret isn't set up yet"
+            continue
+        try:
+            out[name] = fn(secret)
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:300]
+            out[name] = f"error {e.code}: {body}"
+        except Exception as e:
+            out[name] = f"error: {type(e).__name__}: {e}"
+        if isinstance(out[name], str):
+            out[name] = out[name].replace(secret, "***")   # never write a key into the report
+        print(name, "ok" if isinstance(out[name], dict) else out[name])
+    os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
+    json.dump(out, open(os.path.join(ROOT, "reports", "analytics.json"), "w"), indent=1)
+    open(os.path.join(ROOT, "reports", "analytics.md"), "w").write(summary(out))
+    print(summary(out))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
