@@ -1,7 +1,7 @@
 {
   "name": "New Year's Eve parties at the Ten Fifteen",
-  "status": "Pending",
-  "on_site": "",
+  "status": "Approved",
+  "on_site": "Yes",
   "start": "2026-12-31",
   "end": "",
   "time": "7:30 pm and 10 pm",
