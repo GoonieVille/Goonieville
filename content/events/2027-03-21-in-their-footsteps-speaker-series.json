@@ -1,7 +1,7 @@
 {
   "name": "In Their Footsteps speaker series",
-  "status": "Approved",
-  "on_site": "Yes",
+  "status": "Rejected",
+  "on_site": "",
   "start": "2027-03-21",
   "end": "",
   "time": "1 pm",
@@ -11,5 +11,5 @@
   "description": "",
   "link": "",
   "source": "https://www.beachconnection.net/cal.htm",
-  "check": "Date worked out from \"every third Sunday\". Not confirmed by the organizer."
+  "check": "Taken off the site at David's request on December 24, 2026, because no page links directly to it. The park's own events page doesn't list the series, and its page for the series is from 2018 to 2019. Beach Connection says every third Sunday, September to May 2027. Worth adding back if the park posts dates."
 }
