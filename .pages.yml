@@ -333,7 +333,8 @@ content:
   - name: status
     label: Status
     type: string
-    description: Filled in automatically a minute or two after you save. To change it, use "Publish on the site".
+    description: Filled in automatically a minute or two after you save. Draft = waiting for your review. Not live = its whole
+      section is off. To change it, use "Publish on the site".
     readonly: true
   - name: last_updated
     label: Last updated
