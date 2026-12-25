@@ -15,7 +15,7 @@ Outputs (never edit these by hand)
 - images/web/  smaller copies of the uploaded photos
 
 Housekeeping it does in content/ and .pages.yml:
-- fills the read-only columns: Section(s), On the site and Last updated on listings, On the site on events
+- fills the read-only columns: Section(s), Status and Last updated on listings, On the site on events
 - gives a new section, or part of one, an id
 - keeps the Sections, Part and Town pickers in step with content/sections.json and content/towns.json,
   and the event Type picker with EVENT_TYPES in pages.py
@@ -200,7 +200,9 @@ def load_listings(sections, out_root, housekeeping, with_drafts):
             l["last_updated"] = TODAY.isoformat()
         l.setdefault("publish", True)   # without it, the switch in Pages CMS could show as off
         draft = l["publish"] is False
-        l["on_site"] = "No, it's a draft" if draft else "Yes"
+        l["status"] = ("Draft: needs your review" if draft else
+                       "Live" if any(s["id"] in tags and s.get("publish", True) is not False for s in sections) else
+                       "Not live: its section is off")
         if housekeeping:
             save(path, l)
         if draft and not with_drafts:

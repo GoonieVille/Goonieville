@@ -6,7 +6,6 @@
   "section_list": "Things to do",
   "part": "cultural",
   "publish": false,
-  "on_site": "No, it's a draft",
   "kind": "Museums",
   "website": "https://canneryworker.org/",
   "address": "100 39th St",
@@ -17,5 +16,6 @@
   "featured": false,
   "recommended": false,
   "notes": "Draft written by Claude from: https://canneryworker.org/ and https://traveloregon.com/things-to-do/oregon-attractions/museums/hanthorn-cannery-museum/",
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-24",
+  "status": "Draft: needs your review"
 }

@@ -6,7 +6,6 @@
   "section_list": "Things to do",
   "part": "cultural",
   "publish": false,
-  "on_site": "No, it's a draft",
   "kind": "Museums",
   "website": "https://astoriamuseums.org/explore/flavel-house-museum/",
   "address": "714 Exchange St",
@@ -17,5 +16,6 @@
   "featured": false,
   "recommended": false,
   "notes": "Draft written by Claude from: https://astoriamuseums.org/explore/flavel-house-museum/",
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-24",
+  "status": "Draft: needs your review"
 }

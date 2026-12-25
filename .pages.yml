@@ -217,18 +217,18 @@ content:
   format: json
   filename: '{primary}.json'
   icon: Store01
-  description: Every shop, hotel and thing to do. Pick the Sections each one shows in. A draft stays off the site until you
-    open it, turn on "Publish on the site" and save.
+  description: Every shop, hotel and thing to do. Status shows which are live and which are drafts that need your review;
+    drafts come first. To put a draft on the site, open it, turn on "Publish on the site" and save.
   view:
     fields:
     - name
-    - on_site
+    - status
     - section_list
     - last_updated
     primary: name
     sort:
     - name
-    - on_site
+    - status
     - section_list
     - town
     - last_updated
@@ -237,9 +237,9 @@ content:
     - kind
     - section_list
     - town
-    - on_site
+    - status
     default:
-      sort: name
+      sort: status
       order: asc
   fields:
   - name: name
@@ -330,10 +330,10 @@ content:
     label: Notes
     type: text
     description: 'Never shown on the site, but anyone can find it: the files behind the site are public.'
-  - name: on_site
-    label: On the site
+  - name: status
+    label: Status
     type: string
-    description: Filled in automatically when you save.
+    description: Filled in automatically a minute or two after you save. To change it, use "Publish on the site".
     readonly: true
   - name: last_updated
     label: Last updated
