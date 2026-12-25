@@ -10,12 +10,10 @@
   "website": "https://canneryworker.org/",
   "address": "100 39th St",
   "town": "Astoria",
-  "photo": "",
-  "photo_alt": "",
-  "summary": "Out on Pier 39, in the oldest fish processing plant left on the lower Columbia River. Show yourself around the gillnet boats, canning machinery and old freezer rooms, and learn about the people who worked here. Admission is free, and donations are welcome.",
+  "summary": "Out on Pier 39, in the oldest fish processing plant left on the lower Columbia River. This museum still shows its working class origins. It's a self-service museum, meaning you'll show yourself around the gillnet boats, canning machinery and old freezer rooms. There are some real gems in this place. Photos of the Butterfly Fleet (I won't describe it - you'll have to see it for yourself). If you pay close attention, you'll hear what one of the canning machines was called. Hint: you might get slapped for using that term these days.",
   "featured": false,
   "recommended": false,
   "notes": "Draft written by Claude from: https://canneryworker.org/ and https://traveloregon.com/things-to-do/oregon-attractions/museums/hanthorn-cannery-museum/",
-  "last_updated": "2026-12-24",
-  "status": "Draft"
+  "status": "Draft",
+  "last_updated": "2026-12-24"
 }
