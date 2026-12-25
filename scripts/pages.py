@@ -51,12 +51,12 @@ def paras(s):
     return "".join(f"<p>{md(x)}</p>" for x in re.split(r"\n\s*\n", str(s or "")) if x.strip())
 
 
-def note_html(s):
+def note_html(s, tag="h2"):
     """The text below a section's listings. A paragraph that starts with ## is a heading."""
     out = []
     for x in re.split(r"\n\s*\n", str(s or "")):
         head = re.match(r"\s*##\s+(.+)", x)
-        out.append(f"<h2>{esc(head[1])}</h2>" if head else paras(x))
+        out.append(f"<{tag}>{esc(head[1])}</{tag}>" if head else paras(x))
     return "".join(out)
 
 
@@ -280,7 +280,7 @@ def directions(l):
     return "https://www.google.com/maps/dir/?api=1&destination=" + quote(", ".join(str(x).strip() for x in where if x))
 
 
-def listing_card(l, section):
+def listing_card(l, section, h="h2"):
     sr = f'<span class="sr"> for {esc(l["name"])}</span>'
     links = []
     if web_url(l.get("website")):
@@ -289,17 +289,34 @@ def listing_card(l, section):
         links.append(f'<a href="{esc(directions(l))}">Directions{sr}</a>')
     photo = f'<img src="{esc(quote(l["photo"]))}" alt="{esc(l.get("photo_alt"))}" loading="lazy">' if l.get("photo") else ""
     tag = ' <span class="tag">Recommended</span>' if l.get("recommended") else ""
-    return (f'<article>{photo}<p class="small">{esc(l.get("kind"))}</p><h2>{esc(l["name"])}{tag}</h2>{paras(l.get("summary"))}'
+    if l.get("draft"):   # only in the preview
+        tag += ' <span class="tag">Draft</span>'
+    return (f'<article>{photo}<p class="small">{esc(l.get("kind"))}</p><{h}>{esc(l["name"])}{tag}</{h}>{paras(l.get("summary"))}'
             f'<p class="small">{esc(", ".join(str(x).strip() for x in [l.get("address"), l.get("town")] if x))}</p>'
             f'<p class="links">{" ".join(links)}</p></article>')
 
 
 def section_page(site, s):
     items = [l for l in site["listings"] if s["id"] in l["sections"]]
-    cards = "".join(listing_card(l, s) for l in items) or "<p>Nothing listed here yet.</p>"
+    parts, jump = "", ""
+    if s.get("parts"):
+        ids = {x["id"] for x in s["parts"]}
+        # Anything without a part goes last, so it can't go missing.
+        groups = [(x, [l for l in items if l.get("part") == x["id"]]) for x in s["parts"]]
+        groups.append(({"name": "And more", "id": "and-more"}, [l for l in items if l.get("part") not in ids]))
+        groups = [(x, ls) for x, ls in groups if ls or x.get("note") or x.get("intro")]
+        for x, ls in groups:
+            cards = "".join(listing_card(l, s, "h3") for l in ls)
+            below = f'<div class="note">{note_html(x["note"], "h3")}</div>' if x.get("note") else ""
+            parts += (f'<section class="part" id="{esc(x["id"])}"><h2>{esc(x["name"])}</h2>{paras(x.get("intro"))}'
+                      + (f'<div class="cards">{cards}</div>' if cards else "") + f"{below}</section>")
+        jump = ('<nav class="jump" aria-label="On this page">' + " ".join(f'<a href="#{esc(x["id"])}">{esc(x["name"])}</a>' for x, _ in groups)
+                + "</nav>")
+    else:
+        parts = '<div class="cards">' + ("".join(listing_card(l, s) for l in items) or "<p>Nothing listed here yet.</p>") + "</div>"
     note = f'<div class="note">{note_html(s.get("note"))}</div>' if s.get("note") else ""
     body = f"""<section class="title"><div class="wrap"><h1>{esc(s["name"])}</h1>{paras(s.get("intro"))}</div></section>
-<div class="wrap listings"><div class="cards">{cards}</div>{note}</div>"""
+<div class="wrap listings">{jump}{parts}{note}</div>"""
     return page(site, s["id"] + ".html", f'{s["name"]} | Goonieville', s.get("teaser") or s.get("intro"), body)
 
 

@@ -217,16 +217,18 @@ content:
   format: json
   filename: '{primary}.json'
   icon: Store01
-  description: Every shop, hotel and thing to do. Pick the Sections each one shows in.
+  description: Every shop, hotel and thing to do. Pick the Sections each one shows in. A draft stays off the site until you
+    open it, turn on "Publish on the site" and save.
   view:
     fields:
     - name
+    - on_site
     - section_list
-    - town
     - last_updated
     primary: name
     sort:
     - name
+    - on_site
     - section_list
     - town
     - last_updated
@@ -235,6 +237,7 @@ content:
     - kind
     - section_list
     - town
+    - on_site
     default:
       sort: name
       order: asc
@@ -264,6 +267,24 @@ content:
     type: string
     description: Filled in automatically from Sections when you save (used for sorting the list).
     readonly: true
+  - name: part
+    label: Part of the page
+    type: select
+    description: For pages that are split into parts, such as Things to do. Add or rename parts on the "Sections on the site"
+      page.
+    options:
+      values:
+      - label: 'Things to do: Cultural'
+        value: cultural
+      - label: 'Things to do: Sightseeing'
+        value: sightseeing
+      - label: 'Things to do: Getting Your Feet Wet'
+        value: getting-your-feet-wet
+  - name: publish
+    label: Publish on the site
+    type: boolean
+    description: Off = a draft that is not on the site. When you are happy with a draft, turn this on and save.
+    default: true
   - name: kind
     label: Kind
     type: string
@@ -305,6 +326,15 @@ content:
     label: Recommended
     type: boolean
     description: Puts a gold "Recommended" tag on the card. It doesn't change the order.
+  - name: notes
+    label: Notes
+    type: text
+    description: 'Never shown on the site, but anyone can find it: the files behind the site are public.'
+  - name: on_site
+    label: On the site
+    type: string
+    description: Filled in automatically when you save.
+    readonly: true
   - name: last_updated
     label: Last updated
     type: string
@@ -346,6 +376,34 @@ content:
       type: text
       description: 'Shown under the heading at the top of the page. Links: [link text](https://example.com). Italics: *word*.
         Leave a blank line between paragraphs.'
+    - name: parts
+      label: Parts of the page
+      type: object
+      description: Optional. Splits the page under headings, in this order. Then pick a part on each listing.
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{index}. {name}'
+      fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: id
+        label: ID
+        type: string
+        description: Set automatically.
+        readonly: true
+      - name: intro
+        label: Intro text
+        type: text
+        description: 'Optional. Shown under the heading. Links: [link text](https://example.com). Italics: *word*. Leave a
+          blank line between paragraphs.'
+      - name: note
+        label: Note below the listings
+        type: text
+        description: 'Optional. Start a paragraph with ## to make it a heading. Links: [link text](https://example.com). Italics:
+          *word*. Leave a blank line between paragraphs.'
     - name: note
       label: Note below the listings
       type: text

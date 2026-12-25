@@ -13,5 +13,8 @@
   "summary": "An old Lewis and Clark-era fort. The [Fort to Sea Trail](https://www.nps.gov/lewi/planyourvisit/forttosea.htm) starts here and leads you - as you'd expect - to the sea (the ocean, actually).",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-23"
+  "last_updated": "2026-12-23",
+  "part": "sightseeing",
+  "publish": true,
+  "on_site": "Yes"
 }

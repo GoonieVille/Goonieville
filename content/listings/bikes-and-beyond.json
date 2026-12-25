@@ -13,5 +13,8 @@
   "summary": "If walking isn't your thing, rent a bike, by the hour or for the day! The local bike shop can help you with friendly, skilled service, whether you're renting one of their bikes or you need help with yours.",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-24",
+  "part": "getting-your-feet-wet",
+  "publish": true,
+  "on_site": "Yes"
 }

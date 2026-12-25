@@ -1,0 +1,21 @@
+{
+  "name": "Flavel House Museum",
+  "sections": [
+    "things-to-do"
+  ],
+  "section_list": "Things to do",
+  "part": "cultural",
+  "publish": false,
+  "on_site": "No, it's a draft",
+  "kind": "Museums",
+  "website": "https://astoriamuseums.org/explore/flavel-house-museum/",
+  "address": "714 Exchange St",
+  "town": "Astoria",
+  "photo": "",
+  "photo_alt": "",
+  "summary": "A grand Queen Anne house built in the 1880s for Captain George Flavel, a Columbia River bar pilot and businessman. Tour the restored rooms at your own pace and look for the hand-carved mantels, the imported fireplace tiles and the tower. Tours start at the Carriage House.",
+  "featured": false,
+  "recommended": false,
+  "notes": "Draft written by Claude from: https://astoriamuseums.org/explore/flavel-house-museum/",
+  "last_updated": "2026-12-24"
+}

@@ -13,5 +13,8 @@
   "summary": "The view is spectacular. That's probably the best way to either begin or end your visit to town. Start from anywhere and go uphill. At some point, you'll see painted \"column\" icons on the street with arrows pointing the way. You can't miss them. Even if you decide not to climb to the top of the column itself, you owe it to yourself to take a look around.\n\nThe gift shop is the best spot I know to pick up Astoria memorabilia, from books to posters to hoodies/t-shirts to stickers to keychains. And if you plan to climb to the top, you'll want to pick up a balsa airplane there first. It's such a treat to toss your plane from the top and see how far it goes.",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-23"
+  "last_updated": "2026-12-23",
+  "part": "sightseeing",
+  "publish": true,
+  "on_site": "Yes"
 }

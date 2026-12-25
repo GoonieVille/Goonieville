@@ -13,5 +13,7 @@
   "summary": "Godfather's Books is a uniquely Astorian book store. How many towns these days can say they have multiple locally owned (and thriving!) bookstores?",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-21"
+  "last_updated": "2026-12-21",
+  "publish": true,
+  "on_site": "Yes"
 }

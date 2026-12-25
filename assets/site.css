@@ -146,10 +146,16 @@ footer a,footer a:hover{color:var(--yellow);font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px}
 .cards article{border-top:3px solid var(--teal);padding-top:14px}
 .cards img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin:-14px 0 14px}
-.cards h2{font-size:26px;margin-top:2px}
+.cards :is(h2,h3){font-size:26px;margin-top:2px}
 .cards p:not(.small,.links){margin:8px 0}
 .links{display:flex;gap:24px}
 .links a{padding:10px 0;font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.jump a{padding:9px 18px;border:2px solid var(--deep);border-radius:4px;color:var(--deep);text-decoration:none}
+.jump a:hover{background:var(--deep);color:#fff}
+.part+.part{margin-top:64px}
+.part>h2{font-size:38px;margin-bottom:20px;scroll-margin-top:20px}
+.part>p{margin:-8px 0 20px;max-width:760px}
 .note{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;max-width:760px}
 @media(max-width:600px){nav{gap:0 18px}.band{padding-block:40px}}
 .ask{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
@@ -168,7 +174,7 @@ footer .links a{padding:0}
 #thanks h2{font-size:38px}
 #thanks p{margin:8px 0 20px}
 #thanks button{padding:0 16px}
-.note h2{font-size:26px;margin-top:28px}
+.note :is(h2,h3){font-size:26px;margin-top:28px}
 .note p{margin-top:10px}
 .teal .annual a,.teal .annual a:hover{color:#fff;font-weight:600}
 .annual{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:48px}

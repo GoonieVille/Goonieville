@@ -13,5 +13,8 @@
   "summary": "A memorial to the Chinese people who made up such an amazing part of Astoria's history.",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-24",
+  "part": "cultural",
+  "publish": true,
+  "on_site": "Yes"
 }

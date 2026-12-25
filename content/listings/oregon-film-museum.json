@@ -1,0 +1,21 @@
+{
+  "name": "Oregon Film Museum",
+  "sections": [
+    "things-to-do"
+  ],
+  "section_list": "Things to do",
+  "part": "cultural",
+  "publish": false,
+  "on_site": "No, it's a draft",
+  "kind": "Museums",
+  "website": "https://astoriamuseums.org/explore/oregon-film-museum/",
+  "address": "732 Duane St",
+  "town": "Astoria",
+  "photo": "",
+  "photo_alt": "",
+  "summary": "The old Clatsop County Jail, used as a set in *The Goonies*, is now a museum about movies made in Oregon. See the cells and the *Goonies* memorabilia, take your own mug shot, then film a scene on one of the sets.",
+  "featured": false,
+  "recommended": false,
+  "notes": "Draft written by Claude from: https://astoriamuseums.org/explore/oregon-film-museum/",
+  "last_updated": "2026-12-24"
+}
