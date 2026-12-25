@@ -1,0 +1,21 @@
+{
+  "name": "Hanthorn Cannery Museum",
+  "sections": [
+    "things-to-do"
+  ],
+  "section_list": "Things to do",
+  "part": "cultural",
+  "publish": false,
+  "kind": "Museums",
+  "website": "https://canneryworker.org/",
+  "address": "100 39th St",
+  "town": "Astoria",
+  "photo": "",
+  "photo_alt": "",
+  "summary": "Out on Pier 39, in the oldest fish processing plant left on the lower Columbia River. Show yourself around the gillnet boats, canning machinery and old freezer rooms, and learn about the people who worked here. Admission is free, and donations are welcome.",
+  "featured": false,
+  "recommended": false,
+  "notes": "Draft written by Claude from: https://canneryworker.org/ and https://traveloregon.com/things-to-do/oregon-attractions/museums/hanthorn-cannery-museum/",
+  "last_updated": "2026-12-24",
+  "status": "Draft: needs your review"
+}

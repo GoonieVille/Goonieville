@@ -15,16 +15,16 @@ Outputs (never edit these by hand)
 - images/web/  smaller copies of the uploaded photos
 
 Housekeeping it does in content/ and .pages.yml:
-- fills the read-only columns: Section(s) and Last updated on listings, On the site on events
-- gives a new section an id
-- keeps the Sections and Town pickers in step with content/sections.json and content/towns.json,
+- fills the read-only columns: Section(s), Status and Last updated on listings, On the site on events
+- gives a new section, or part of one, an id
+- keeps the Sections, Part and Town pickers in step with content/sections.json and content/towns.json,
   and the event Type picker with EVENT_TYPES in pages.py
 - lists the Pending events as checkboxes for the "Approve selected" button
 
     python scripts/build_site.py                    build the site
     python scripts/build_site.py --preview FOLDER   build a copy in FOLDER that also shows Pending
-                                                    events and the "Suggest an
-                                                    event" form; changes nothing else
+                                                    events, draft listings and the
+                                                    "Suggest an event" form; changes nothing else
 """
 import argparse
 import datetime
@@ -98,18 +98,25 @@ def day(v):
         return None
 
 
+def give_ids(items, used, base_name):
+    """Give each new section or part an id, which then never changes."""
+    used = set(used)
+    for x in items:
+        if not text(x.get("id")) or x["id"] in used:
+            base = slugify(x.get("name")) or base_name
+            x["id"], n = base, 2
+            while x["id"] in used:
+                x["id"], n = f"{base}-{n}", n + 1
+        used.add(x["id"])
+
+
 def load_sections(housekeeping):
-    """The sections, in menu order. A new one gets an id, which then never changes."""
+    """The sections, in menu order, each with any parts its page is split into."""
     path = p("content", "sections.json")
     cfg = load(path)
-    used = set(RESERVED_IDS)
-    for sec in cfg["sections"]:
-        if not text(sec.get("id")) or sec["id"] in used:
-            base = slugify(sec.get("name")) or "section"
-            sec["id"], n = base, 2
-            while sec["id"] in used:
-                sec["id"], n = f"{base}-{n}", n + 1
-        used.add(sec["id"])
+    give_ids(cfg["sections"], RESERVED_IDS, "section")
+    # Part ids are kept apart from each other across all the pages, because the Part picker lists them together.
+    give_ids([x for sec in cfg["sections"] for x in sec.get("parts") or []], {"main"}, "part")
     if housekeeping:
         save(path, cfg)
     return cfg["sections"]
@@ -148,6 +155,7 @@ def sync_pickers(sections, towns):
         "type": pages.EVENT_TYPES,
         "sections": [{"label": s["name"], "value": s["id"]} for s in sections],
         "town": towns,
+        "part": [{"label": f'{s["name"]}: {x["name"]}', "value": x["id"]} for s in sections for x in s.get("parts") or []],
     }
     for entry in cfg["content"]:
         if entry["type"] == "collection":
@@ -180,7 +188,7 @@ def web_photo(src, out_root):
     return out_rel
 
 
-def load_listings(sections, out_root, housekeeping):
+def load_listings(sections, out_root, housekeeping, with_drafts):
     names = {s["id"]: s["name"] for s in sections}
     out = []
     for path in sorted(glob.glob(p("content", "listings", "*.json"))):
@@ -190,10 +198,17 @@ def load_listings(sections, out_root, housekeeping):
         l["section_list"] = ", ".join(n for i, n in names.items() if i in tags)
         if text(l.get("summary")) and not text(l.get("last_updated")):
             l["last_updated"] = TODAY.isoformat()
+        l.setdefault("publish", True)   # without it, the switch in Pages CMS could show as off
+        draft = l["publish"] is False
+        l["status"] = ("Draft: needs your review" if draft else
+                       "Live" if any(s["id"] in tags and s.get("publish", True) is not False for s in sections) else
+                       "Not live: its section is off")
         if housekeeping:
             save(path, l)
+        if draft and not with_drafts:
+            continue
         photo = text(l.get("photo"))
-        out.append({**l, "sections": tags,
+        out.append({**l, "sections": tags, "draft": draft,
                     "photo": web_photo(photo, out_root) if photo else None})
     # Featured places first, then by name.
     return sorted(out, key=lambda l: (not l.get("featured"), re.sub(r"^the ", "", l["name"].lower())))
@@ -236,7 +251,7 @@ def build(out_root, preview):
         "annual": load(p("content", "annual.json")),
         "more": load(p("content", "more.json")),
         "sections": [s for s in sections if s.get("publish", True) is not False],
-        "listings": load_listings(sections, out_root, live),
+        "listings": load_listings(sections, out_root, live, preview),
         "events": load_events(towns, live, preview),
         "preview": preview,
         "suggest": preview or bool(pages.SUGGEST_URL and pages.TURNSTILE_KEY),

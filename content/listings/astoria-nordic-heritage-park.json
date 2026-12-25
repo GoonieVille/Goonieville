@@ -13,5 +13,8 @@
   "summary": "A cute little park on the waterfront.",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-24",
+  "part": "cultural",
+  "publish": true,
+  "status": "Live"
 }

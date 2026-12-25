@@ -13,5 +13,8 @@
   "summary": "An up close and personal tour, for the historical-minded folks who want to learn a little about local history with a dash of entertainment.",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-24"
+  "last_updated": "2026-12-24",
+  "part": "sightseeing",
+  "publish": true,
+  "status": "Live"
 }

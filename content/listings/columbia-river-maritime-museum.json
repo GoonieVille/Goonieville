@@ -13,5 +13,9 @@
   "summary": "If you like museums, we have some world-class options, and this one is truly exceptional.",
   "featured": false,
   "recommended": false,
-  "last_updated": "2026-12-23"
+  "last_updated": "2026-12-23",
+  "part": "cultural",
+  "notes": "Already on the site with your words. Longer text you could use instead:\n\nGet to know the Columbia River and the people who work on it, with exhibits on crossing the river bar, shipwrecks, the Coast Guard and the bar pilots. Your ticket also gets you aboard the Lightship Columbia, a floating lighthouse docked out front.\n\nFrom: https://www.crmm.org/",
+  "publish": true,
+  "status": "Live"
 }
