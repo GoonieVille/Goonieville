@@ -13,9 +13,10 @@ the day after they finish. Keep rejected ones, so the same event isn't suggested
 
 This repository is public, so Pending events and the "What to check" notes can be read here.
 
-In Pages CMS, an open event has Approve and Reject buttons, and the events list has "Approve all
-pending". They run `.github/workflows/event-status.yml`. Approving everything skips what visitors
-sent in, unless you tick the box.
+In Pages CMS, an open event has Approve and Reject buttons, and the events list has "Approve
+selected", which opens a window with a checkbox for each Pending event. They run
+`.github/workflows/event-status.yml`. The build keeps that window's checkboxes, in `.pages.yml`, in step
+with the Pending events.
 
 ## Where things are
 

@@ -19,6 +19,7 @@ Housekeeping it does in content/ and .pages.yml:
 - gives a new section an id
 - keeps the Sections and Town pickers in step with content/sections.json and content/towns.json,
   and the event Type picker with EVENT_TYPES in pages.py
+- lists the Pending events as checkboxes for the "Approve selected" button
 
     python scripts/build_site.py                    build the site
     python scripts/build_site.py --preview FOLDER   build a copy in FOLDER that also shows Pending
@@ -28,6 +29,7 @@ Housekeeping it does in content/ and .pages.yml:
 import argparse
 import datetime
 import glob
+import hashlib
 import json
 import os
 import re
@@ -66,6 +68,21 @@ def save(path, data):
     return write(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
+# How the "Suggest an event" service (worker/suggest.js) marks what visitors send in.
+VISITOR = "Suggested by a visitor on the website."
+
+# The button above the Events list in Pages CMS. Its window has a checkbox for each Pending event.
+APPROVE_SELECTED = {
+    "name": "approve-selected", "label": "Approve selected", "icon": "CheckmarkCircle02",
+    "workflow": "event-status.yml", "ref": "main", "scope": "collection",
+    "confirm": {
+        "title": "Approve selected events",
+        "message": "Tick the events to approve. They go on the site within a minute or two. The rest stay Pending.",
+        "button": "Approve selected",
+    },
+}
+
+
 def text(x):
     return str(x or "").strip()
 
@@ -98,8 +115,30 @@ def load_sections(housekeeping):
     return cfg["sections"]
 
 
+def tick_name(path):
+    """An event's name in the "Approve selected" window. Made from its file name, so it holds no visitor's text."""
+    return "event_" + hashlib.sha256(os.path.basename(path).encode()).hexdigest()[:12]
+
+
+def pending_ticks():
+    """One checkbox for each Pending event that isn't over, soonest first."""
+    ticks = []
+    for path in glob.glob(p("content", "events", "*.json")):
+        e = load(path)
+        start = day(e.get("start"))
+        if e.get("status") != "Pending" or not start or (day(e.get("end")) or start) < TODAY:
+            continue
+        # Visitors write some of these, so keep to one short line of plain characters.
+        plain = [" ".join(re.sub(r"[^\w,.'’&:!?()/-]+", " ", text(e.get(k))).split())[:n] for k, n in (("name", 80), ("venue", 50))]
+        label = f"{start:%b} {start.day}: " + " · ".join(x for x in plain if x)
+        if VISITOR in text(e.get("check")):
+            label += " (from a visitor)"
+        ticks.append((start, label, {"name": tick_name(path), "label": label, "type": "checkbox", "default": False}))
+    return [t[2] for t in sorted(ticks, key=lambda t: t[:2])]
+
+
 def sync_pickers(sections, towns):
-    """Make the Sections and Town choices in .pages.yml match the content."""
+    """Make the choices in .pages.yml match the content: Sections, Town, and the events to approve."""
     import yaml
     path = p(".pages.yml")
     with open(path, encoding="utf-8") as f:
@@ -115,6 +154,11 @@ def sync_pickers(sections, towns):
             for f in entry["fields"]:
                 if f["name"] in choices:
                     f["options"]["values"] = list(choices[f["name"]])
+    events = next(entry for entry in cfg["content"] if entry["name"] == "events")
+    events["actions"] = [a for a in events["actions"] if a["name"] != "approve-selected"]
+    ticks = pending_ticks()
+    if ticks:
+        events["actions"].append({**APPROVE_SELECTED, "fields": ticks})
     return write(path, head + "\n\n" + yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True, width=120))
 
 

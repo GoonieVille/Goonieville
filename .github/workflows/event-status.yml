@@ -1,6 +1,6 @@
 name: Approve or reject events
 
-# Started by the Approve, Reject and "Approve all pending" buttons in Pages CMS (see .pages.yml).
+# Started by the Approve, Reject and "Approve selected" buttons in Pages CMS (see .pages.yml).
 on:
   workflow_dispatch:
     inputs:
