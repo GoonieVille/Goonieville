@@ -18,6 +18,17 @@ selected", which opens a window with a checkbox for each Pending event. They run
 `.github/workflows/event-status.yml`. The build keeps that window's checkboxes, in `.pages.yml`, in step
 with the Pending events.
 
+## Visits
+
+[GoatCounter](https://goonieville.goatcounter.com) counts visits without cookies, plus clicks on event,
+website, directions and Astoria.food links. Browsers that block scripts aren't counted. Early each
+Saturday, `.github/workflows/weekly-analytics.yml` puts GoatCounter, Google Search Console and Bing
+numbers in `reports/analytics.md`, which David's Saturday morning email includes. The keys it needs are
+listed at the top of `scripts/analytics.py`. Reports are public, like the rest of this repository.
+
+`.github/workflows/connect-search-console.yml` is run by hand once, to let the report read Search Console.
+Keep the `google….html` file it adds.
+
 ## Where things are
 
 - `content/`: everything edited in Pages CMS
