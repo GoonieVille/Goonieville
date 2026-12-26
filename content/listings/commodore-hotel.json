@@ -1,19 +1,19 @@
 {
-  "name": "Commodore Hotel",
   "sections": [
     "places-to-stay"
   ],
-  "section_list": "Places to stay",
+  "name": "Commodore Hotel",
   "kind": "Downtown hotel",
   "website": "https://commodorehotelastoria.com/",
   "address": "258 14th St",
-  "town": "Astoria",
   "photo": "",
   "photo_alt": "",
   "summary": "A cute spot in the heart of downtown. It's actually the same building as [Stranded](https://astoria.food/places/stranded/).",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-21",
+  "town": "Astoria",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Places to stay"
 }

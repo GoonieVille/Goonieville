@@ -11,5 +11,5 @@
   "description": "Tickets are $14, or $10 for historical society members.",
   "link": "https://astoriamuseums.org/",
   "source": "https://discoverourcoast.com/2026/12/23/coast-weekend-calendar-dec-24-to-dec-31/",
-  "check": "Dates and prices are from the Coast Weekend calendar. The museum's own page confirms December 26 and the hours."
+  "north_coast": false
 }

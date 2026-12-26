@@ -11,5 +11,5 @@
   "description": "A party themed on the 1990 IT miniseries, with two of its actors. Tickets are $20, for ages 21 and up.",
   "link": "",
   "source": "https://allevents.in/astoria/its-our-time-nye-party/200031251799010",
-  "check": "Found on AllEvents, a listing site. Not confirmed on the organizer's own page. Only 45 tickets are being sold. The listing gives two street addresses, so check both."
+  "north_coast": false
 }

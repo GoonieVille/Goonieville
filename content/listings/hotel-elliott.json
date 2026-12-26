@@ -1,19 +1,19 @@
 {
-  "name": "Hotel Elliott",
   "sections": [
     "places-to-stay"
   ],
-  "section_list": "Places to stay",
+  "name": "Hotel Elliott",
   "kind": "Historic hotel",
   "website": "https://hotelelliott.com/",
   "address": "357 12th St",
-  "town": "Astoria",
   "photo": "/images/places/hotel-elliott.jpg",
   "photo_alt": "Hotel Elliott",
   "summary": "The Elliott was renovated not long ago and they did a lovely job. The rooms are nicely appointed and packed with modern features like heated floors, in-room fireplaces, and great beds.",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-21",
+  "town": "Astoria",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Places to stay"
 }

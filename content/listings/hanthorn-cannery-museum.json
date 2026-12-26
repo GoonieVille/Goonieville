@@ -1,19 +1,18 @@
 {
-  "name": "Hanthorn Cannery Museum",
   "sections": [
     "things-to-do"
   ],
-  "section_list": "Things to do",
-  "part": "cultural",
-  "publish": true,
+  "name": "Hanthorn Cannery Museum",
   "kind": "Museums",
   "website": "https://canneryworker.org/",
   "address": "100 39th St",
-  "town": "Astoria",
   "summary": "Out on Pier 39, in the oldest fish processing plant left on the lower Columbia River. This museum still shows its working class origins. It's a self-service museum, meaning you'll show yourself around the gillnet boats, canning machinery and old freezer rooms. There are some real gems in this place. Photos of the Butterfly Fleet (I won't describe it - you'll have to see it for yourself). If you pay close attention, you'll hear what one of the canning machines was called. Hint: you might get slapped for using that term these days.",
   "featured": false,
   "recommended": false,
-  "notes": "Draft written by Claude from: https://canneryworker.org/ and https://traveloregon.com/things-to-do/oregon-attractions/museums/hanthorn-cannery-museum/",
+  "last_updated": "2026-12-24",
+  "town": "Astoria",
+  "part": "cultural",
+  "publish": true,
   "status": "Live",
-  "last_updated": "2026-12-24"
+  "section_list": "Things to do"
 }

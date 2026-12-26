@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://astoriascanfest.com/",
   "source": "https://astoriascanfest.com/",
-  "check": "The dates are worked out from the festival's page, which says the 3rd full weekend of June. Check them before approving."
+  "north_coast": false
 }

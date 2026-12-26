@@ -11,5 +11,5 @@
   "description": "Every Sunday from today through the second Sunday in October.",
   "link": "https://astoriasundaymarket.com/",
   "source": "https://astoriasundaymarket.com/",
-  "check": "The opening date, hours and place are on the market's page. This is only the first market day; the season is in the yearly list under the calendar."
+  "north_coast": false
 }

@@ -1,20 +1,20 @@
 {
-  "name": "Shanghaied in Astoria",
   "sections": [
     "things-to-do"
   ],
-  "section_list": "Things to do",
+  "name": "Shanghaied in Astoria",
   "kind": "Theater",
   "website": "https://astorstreetopry.org/",
   "address": "",
-  "town": "Astoria",
   "photo": "",
   "photo_alt": "",
   "summary": "One of the longest-running plays in North America is our very own Astor Street Opry Company's [*Shanghaied in Astoria*](https://en.wikipedia.org/wiki/Shanghaied_in_Astoria), a fun way to learn about [crimping](https://en.wikipedia.org/wiki/Shanghaiing) (aka Shanghaiing) while you're here.",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-24",
+  "town": "Astoria",
   "part": "getting-your-feet-wet",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Things to do"
 }

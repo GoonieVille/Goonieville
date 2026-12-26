@@ -1,19 +1,18 @@
 {
-  "name": "Uppertown Firefighters Museum",
   "sections": [
     "things-to-do"
   ],
-  "section_list": "Things to do",
-  "part": "cultural",
-  "publish": true,
+  "name": "Uppertown Firefighters Museum",
   "kind": "Museums",
   "website": "https://astoriamuseums.org/explore/uppertown-firefighters-museum/",
   "address": "2968 Marine Dr",
-  "town": "Astoria",
   "summary": "Antique fire engines and firefighting gear in an 1896 brewery building that later became a fire station. The collection includes an 1876 hook and ladder truck and a 1921 Stutz pumper. It's only open on summer Saturdays, so check the hours before you go.",
   "featured": false,
   "recommended": false,
-  "notes": "Draft written by Claude from: https://astoriamuseums.org/explore/uppertown-firefighters-museum/ (open Saturdays, noon to 3 pm, June to September)",
+  "last_updated": "2026-12-24",
+  "town": "Astoria",
+  "part": "cultural",
+  "publish": true,
   "status": "Live",
-  "last_updated": "2026-12-24"
+  "section_list": "Things to do"
 }

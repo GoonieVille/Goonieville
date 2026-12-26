@@ -1,20 +1,20 @@
 {
-  "name": "Garden of Surging Waves",
   "sections": [
     "things-to-do"
   ],
-  "section_list": "Things to do",
+  "name": "Garden of Surging Waves",
   "kind": "History",
   "website": "http://www.astoriachineseheritage.org/",
   "address": "",
-  "town": "Astoria",
   "photo": "",
   "photo_alt": "",
   "summary": "A memorial to the Chinese people who made up such an amazing part of Astoria's history.",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-24",
+  "town": "Astoria",
   "part": "cultural",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Things to do"
 }

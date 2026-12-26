@@ -11,5 +11,5 @@
   "description": "A monthly matinee of classic films. Tickets are $5.",
   "link": "https://libertyastoria.showare.com/eventperformances.asp?evt=327",
   "source": "https://libertyastoria.showare.com/eventperformances.asp?evt=327",
-  "check": "The details are on the theater's own ticket page."
+  "north_coast": false
 }

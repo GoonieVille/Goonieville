@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://astoriaarmory.org/calendar",
   "source": "https://astoriaarmory.org/calendar",
-  "check": "The details are on the organizer's or venue's own page. The Armory's regular weekly skate nights are left out."
+  "north_coast": false
 }

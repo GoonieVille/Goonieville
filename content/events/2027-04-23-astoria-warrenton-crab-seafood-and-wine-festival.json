@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://astoriacrabfest.com/",
   "source": "https://astoriacrabfest.com/",
-  "check": "Dates are on the organizer, venue or chamber page."
+  "north_coast": false
 }

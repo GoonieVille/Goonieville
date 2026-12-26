@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://astoriadowntown.com/art-walk/",
   "source": "https://astoriadowntown.com/art-walk/",
-  "check": "The hours and the second-Saturday pattern are on the downtown association's page. The date is worked out from that pattern."
+  "north_coast": false
 }
