@@ -3,7 +3,7 @@ main = "suggest.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-REPO = "GoonieVille/Goonieville"
+REPO = "GoonieVille/North-Coast-Database"
 ORIGINS = "https://goonieville.com https://www.goonieville.com"
 
 # Lets Cloudflare build pull requests too. Those copies have no secrets, so they can't save anything.
