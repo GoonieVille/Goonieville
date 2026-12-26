@@ -1,19 +1,19 @@
 {
-  "name": "Norblad Hotel",
   "sections": [
     "places-to-stay"
   ],
-  "section_list": "Places to stay",
+  "name": "Norblad Hotel",
   "kind": "Budget hotel · Hostel-style",
   "website": "https://www.norbladhotel.com/",
   "address": "443 14th St",
-  "town": "Astoria",
   "photo": "",
   "photo_alt": "",
   "summary": "If you'd like to save a few pennies, but still stay in the heart of town, the Norblad is your spot. It's closer to a hostel than a hotel, so expect to see cyclists, backpackers, and other folks on a budget. It's a fun spot, but be sure to check your expectations first because you might have to share a bathroom.",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-21",
+  "town": "Astoria",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Places to stay"
 }

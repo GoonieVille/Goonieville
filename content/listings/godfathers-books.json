@@ -1,19 +1,19 @@
 {
-  "name": "Godfather's Books",
   "sections": [
     "shopping"
   ],
-  "section_list": "Shopping",
+  "name": "Godfather's Books",
   "kind": "Books",
   "website": "https://booksgodfathers.wixsite.com/godfathers-books",
   "address": "1108 Commercial St",
-  "town": "Astoria",
   "photo": "",
   "photo_alt": "",
   "summary": "Godfather's Books is a uniquely Astorian book store. How many towns these days can say they have multiple locally owned (and thriving!) bookstores?",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-21",
+  "town": "Astoria",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Shopping"
 }

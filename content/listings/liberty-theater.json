@@ -1,20 +1,20 @@
 {
-  "name": "Liberty Theater",
   "sections": [
     "things-to-do"
   ],
-  "section_list": "Things to do",
+  "name": "Liberty Theater",
   "kind": "Performing arts",
   "website": "https://libertyastoria.org/",
   "address": "",
-  "town": "Astoria",
   "photo": "",
   "photo_alt": "",
   "summary": "A Renaissance-style theater built in the 1920s, following the Great Fire of 1922, and restored in the mid-2000s. These days, the Liberty hosts everything from music to dance to comedy to dramatic events. There's always something going on there.",
   "featured": false,
   "recommended": false,
   "last_updated": "2026-12-23",
+  "town": "Astoria",
   "part": "sightseeing",
   "publish": true,
-  "status": "Live"
+  "status": "Live",
+  "section_list": "Things to do"
 }

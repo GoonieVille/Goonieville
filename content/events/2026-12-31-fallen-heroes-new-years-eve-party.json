@@ -11,5 +11,5 @@
   "description": "Local musicians cover songs by artists who died this year. Free, with a suggested $10 donation.",
   "link": "https://libertyastoria.showare.com/eventperformances.asp?evt=228",
   "source": "https://libertyastoria.showare.com/eventperformances.asp?evt=228",
-  "check": "The theater's box office page says 9:30 pm. The Coast Weekend calendar says 10 pm and ages 21 and up."
+  "north_coast": false
 }

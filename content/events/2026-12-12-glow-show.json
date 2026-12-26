@@ -11,5 +11,5 @@
   "description": "",
   "link": "",
   "source": "https://kmun.org/events/glow-show/",
-  "check": "From KMUN's community calendar, where organizers send in their own events. Not confirmed on the organizer's own page. It's already running, and the page doesn't say which days it's closed."
+  "north_coast": false
 }

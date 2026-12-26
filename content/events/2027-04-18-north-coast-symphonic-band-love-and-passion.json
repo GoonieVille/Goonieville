@@ -11,5 +11,5 @@
   "description": "",
   "link": "http://www.northcoastsymphonicband.org/",
   "source": "http://www.northcoastsymphonicband.org/",
-  "check": "The details are on the organizer's or venue's own page."
+  "north_coast": false
 }

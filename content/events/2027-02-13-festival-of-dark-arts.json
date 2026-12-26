@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://fortgeorgebrewery.com/festival-of-dark-arts/",
   "source": "https://fortgeorgebrewery.com/festival-of-dark-arts/",
-  "check": "The date is on the brewery's page. The page also says SOLD OUT and gives no time, so you may want to add that."
+  "north_coast": false
 }

@@ -1,7 +1,6 @@
 {
   "name": "Second Saturday Art Walk",
   "status": "Approved",
-  "check": "The hours and the second-Saturday pattern are on the downtown association's page. The date is worked out from that pattern.",
   "source": "https://astoriadowntown.com/art-walk/",
   "start": "2027-01-09",
   "end": "",
@@ -10,5 +9,6 @@
   "town": "Astoria",
   "type": "Arts",
   "on_site": "Yes",
-  "link": "https://astoriadowntown.com/art-walk/"
+  "link": "https://astoriadowntown.com/art-walk/",
+  "north_coast": false
 }

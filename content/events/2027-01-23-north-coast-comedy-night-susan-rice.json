@@ -11,5 +11,5 @@
   "description": "Tickets are $10, for ages 18 and up. Doors open at 7 pm.",
   "link": "https://libertyastoria.showare.com/eventperformances.asp?evt=291",
   "source": "https://libertyastoria.showare.com/eventperformances.asp?evt=291",
-  "check": "The details are on the theater's own ticket page."
+  "north_coast": false
 }

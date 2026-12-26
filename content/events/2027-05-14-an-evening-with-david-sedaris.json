@@ -11,5 +11,5 @@
   "description": "Tickets are $39 to $79. Doors open at 6:30 pm.",
   "link": "https://libertyastoria.showare.com/eventperformances.asp?evt=161",
   "source": "https://libertyastoria.showare.com/eventperformances.asp?evt=161",
-  "check": "The date and time match on the theater's and the author's own pages."
+  "north_coast": false
 }

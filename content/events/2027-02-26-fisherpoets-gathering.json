@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://www.fisherpoets.org/",
   "source": "https://www.fisherpoets.org/",
-  "check": "Dates are on the organizer, venue or chamber page."
+  "north_coast": false
 }

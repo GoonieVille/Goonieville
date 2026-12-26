@@ -11,5 +11,5 @@
   "description": "",
   "link": "https://partnersforthepac.org/events/current/ncc-presents-songs-of-nature/",
   "source": "https://partnersforthepac.org/events/current/ncc-presents-songs-of-nature/",
-  "check": "The dates and time are on the venue's page. It names the group only as \"NCC\", which I took to be the North Coast Chorale."
+  "north_coast": false
 }
