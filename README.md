@@ -6,21 +6,17 @@ Food and drink live on [Astoria.food](https://astoria.food).
 It works the way Astoria.food does. Content is edited in [Pages CMS](https://app.pagescms.org), and
 saving there starts a GitHub Action that rebuilds the pages.
 
-## Events
+## Listings and events
 
-Each event is Pending, Approved or Rejected. Only Approved events show on the site, and they drop off
-the day after they finish. Keep rejected ones, so the same event isn't suggested twice.
+They are edited in the shared database, the private repository `GoonieVille/North-Coast-Database`, together with
+the places on Astoria.food. It sends its Approved events and published listings here, into `content/events/` and
+`content/listings/`. Edits made to those two folders here are overwritten.
 
-This repository is public, so Pending events and the "What to check" notes can be read here.
-
-In Pages CMS, an open event has Approve and Reject buttons, and the events list has "Approve
-selected", which opens a window with a checkbox for each Pending event. They run
-`.github/workflows/event-status.yml`. The build keeps that window's checkboxes, in `.pages.yml`, in step
-with the Pending events.
+Events drop off the site the day after they finish.
 
 ## Where things are
 
-- `content/`: everything edited in Pages CMS
+- `content/`: the site's own wording, edited in Pages CMS, and what the shared database sends
 - `.pages.yml`: the forms in Pages CMS
 - `scripts/`: `build_site.py` gathers the content and `pages.py` holds the page layouts
 - `assets/`: styles, scripts, fonts and drawings
@@ -29,6 +25,6 @@ with the Pending events.
 
 ## Build it on your computer
 
-    pip install pillow pyyaml
+    pip install pillow
     python scripts/build_site.py
-    python scripts/build_site.py --preview /tmp/preview   # also shows Pending events
+    python scripts/build_site.py --preview /tmp/preview

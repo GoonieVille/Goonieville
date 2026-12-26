@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Pillow and PyYAML
-        run: pip install pillow pyyaml
+      - name: Install Pillow
+        run: pip install pillow
       - name: Build the pages and save them
         run: bash scripts/publish.sh
